@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { expandCourseManifest, manifestToProvisioningRequest, validateLessonManifest } from '../src/catalog.mjs';
+import { expandCourseManifest, manifestToProvisioningRequest, readPublishedSource, validateLessonManifest } from '../src/catalog.mjs';
 
 const manifest = {
   schemaVersion: 1,
@@ -57,4 +57,22 @@ test('resolve caminhos publicados pelo ClassAtelier a partir do manifesto', () =
   assert.equal(result.manifests[0].source.courseTitle, 'TGE');
 });
 
+test('lê diretamente uma aula exportada pelo ClassAtelier', () => {
+  const html = `<html><script type="application/json" id="aula-lesson">${JSON.stringify({
+    meta: { title: 'Semana 1', integrations: { classnotlibro: { enabled: true } } },
+    blocks: [],
+  })}</script></html>`;
+  const result = readPublishedSource(html, 'https://professor.github.io/curso/aula-01.html');
+  assert.equal(result.ok, true);
+  assert.equal(result.manifests[0].lesson.title, 'Semana 1');
+  assert.equal(result.manifests[0].classnotlibro.enabled, true);
+  assert.match(result.manifests[0].classnotlibro.launchUrl, /lti\/launch/);
+});
+
+test('mantém aula convencional quando ClassNotlibro não foi habilitado', () => {
+  const html = `<script id="aula-lesson" type="application/json">${JSON.stringify({ meta: { title: 'Aula comum' }, blocks: [] })}</script>`;
+  const result = readPublishedSource(html, 'https://professor.github.io/curso/aula.html');
+  assert.equal(result.ok, true);
+  assert.equal(result.manifests[0].classnotlibro.enabled, false);
+});
 

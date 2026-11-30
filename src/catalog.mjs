@@ -1,4 +1,5 @@
 const SUPPORTED_MANIFEST_VERSION = 1;
+const DEFAULT_CLASSNOTLIBRO_LAUNCH_URL = 'https://caderno-aula-lti-homologacao.vercel.app/lti/launch';
 
 export function validateLessonManifest(manifest) {
   const errors = [];
@@ -71,6 +72,52 @@ export function expandCourseManifest(courseManifest, manifestUrl) {
   return invalid.length ? { ok: false, errors: invalid, manifests: [] } : { ok: true, errors: [], manifests };
 }
 
+export function readPublishedSource(text, sourceUrl) {
+  if (!isHttpUrl(sourceUrl)) return { ok: false, errors: ['O endereço da aula ou do manifesto deve ser HTTP(S).'], manifests: [] };
+  let parsed;
+  try { parsed = JSON.parse(String(text || '')); } catch { parsed = null; }
+
+  if (parsed && Array.isArray(parsed.lessons)) {
+    const expanded = expandCourseManifest(parsed, sourceUrl);
+    return { ...expanded, courseTitle: parsed.course?.title || 'Curso publicado' };
+  }
+  if (parsed && parsed.lesson) {
+    const validation = validateLessonManifest(parsed);
+    return validation.ok
+      ? { ok: true, errors: [], courseTitle: parsed.source?.courseTitle || parsed.lesson.title, manifests: [parsed] }
+      : { ok: false, errors: validation.errors, manifests: [] };
+  }
+
+  const match = String(text || '').match(/<script\b[^>]*\bid=["']aula-lesson["'][^>]*>([\s\S]*?)<\/script>/i);
+  if (!match) return { ok: false, errors: ['Não encontrei os dados do ClassAtelier nesse endereço. Use uma aula exportada ou o arquivo classpuente.json.'], manifests: [] };
+  try { parsed = JSON.parse(match[1].replace(/<\\\/script/gi, '</script')); }
+  catch { return { ok: false, errors: ['A aula foi encontrada, mas seus dados internos não puderam ser lidos.'], manifests: [] }; }
+
+  const integration = parsed?.meta?.integrations?.classnotlibro || {};
+  const title = String(parsed?.meta?.title || 'Aula publicada');
+  const manifest = {
+    schemaVersion: SUPPORTED_MANIFEST_VERSION,
+    source: { catalog: 'ClassAcervo', generator: 'ClassAtelier', lessonUrl: sourceUrl },
+    lesson: {
+      id: String(parsed?.meta?.id || slugify(title) || 'aula-publicada'),
+      title,
+      url: sourceUrl,
+      contentVersion: String(parsed?.meta?.contentVersion || ''),
+    },
+    classnotlibro: integration.enabled
+      ? { enabled: true, launchUrl: integration.launchUrl || DEFAULT_CLASSNOTLIBRO_LAUNCH_URL }
+      : { enabled: false },
+  };
+  const validation = validateLessonManifest(manifest);
+  return validation.ok
+    ? { ok: true, errors: [], courseTitle: title, manifests: [manifest] }
+    : { ok: false, errors: validation.errors, manifests: [] };
+}
+
+function slugify(value) {
+  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
 function isHttpUrl(value) {
   try {
     const url = new URL(value);
@@ -79,5 +126,4 @@ function isHttpUrl(value) {
     return false;
   }
 }
-
 

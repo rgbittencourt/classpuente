@@ -1,4 +1,4 @@
-import { expandCourseManifest, manifestToProvisioningRequest } from '../src/catalog.mjs';
+import { manifestToProvisioningRequest, readPublishedSource } from '../src/catalog.mjs';
 import { buildProvisioningPlan } from '../src/planning.mjs';
 
 const $ = (id) => document.getElementById(id);
@@ -13,18 +13,19 @@ async function loadManifest() {
   $('destinationStep').hidden = true;
   $('planStep').hidden = true;
   try {
-    const manifestUrl = new URL($('manifestUrl').value.trim()).href;
-    const response = await fetch(manifestUrl, { headers: { Accept: 'application/json' } });
-    if (!response.ok) throw new Error(`Não consegui ler o manifesto (HTTP ${response.status}).`);
-    const course = await response.json();
-    const expanded = expandCourseManifest(course, manifestUrl);
-    if (!expanded.ok) throw new Error(expanded.errors.join(' '));
-    lessonManifests = expanded.manifests;
-    $('courseTitle').textContent = course.course?.title || 'Curso sem título';
+    const sourceUrl = new URL($('manifestUrl').value.trim()).href;
+    const response = await fetch(sourceUrl, { headers: { Accept: 'text/html, application/json' } });
+    if (!response.ok) throw new Error(`Não consegui ler esse endereço (HTTP ${response.status}).`);
+    const source = await response.text();
+    const result = readPublishedSource(source, sourceUrl);
+    if (!result.ok) throw new Error(result.errors.join(' '));
+    lessonManifests = result.manifests;
+    $('courseTitle').textContent = result.courseTitle || 'Curso publicado';
     renderLessons();
     $('lessonStep').hidden = false;
     $('destinationStep').hidden = false;
-    setStatus('sourceStatus', `${lessonManifests.length} aula(s) encontrada(s).`, 'success');
+    const enabled = lessonManifests.filter((item) => item.classnotlibro.enabled).length;
+    setStatus('sourceStatus', `${lessonManifests.length} aula(s) encontrada(s); ${enabled} com ClassNotlibro habilitado.`, 'success');
   } catch (error) {
     setStatus('sourceStatus', error.message || String(error), 'error');
   }
@@ -102,6 +103,9 @@ function renderPlan(plans) {
     li.textContent = text;
     steps.appendChild(li);
   });
+  const openMoodle = $('openMoodle');
+  openMoodle.href = plans[0]?.target?.courseUrl || '#';
+  openMoodle.hidden = !plans[0]?.target?.courseUrl;
 }
 
 function setStatus(id, message, kind = '') {
@@ -110,5 +114,4 @@ function setStatus(id, message, kind = '') {
   element.className = `status ${kind}`.trim();
   element.textContent = message;
 }
-
 

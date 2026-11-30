@@ -2,6 +2,18 @@
 
 Todas as alterações relevantes do ClassPuente são registradas neste arquivo. O projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.3.0] - 2026-11-30
+
+### Adicionado
+
+- Leitura direta de uma aula HTML exportada pelo ClassAtelier, além do manifesto `classpuente.json`.
+- Reconhecimento automático da opção “Habilitar ClassNotlibro nesta aula”.
+- Acesso à sala Moodle a partir do plano preparado, mantendo a atividade oculta até a confirmação do professor.
+
+### Alterado
+
+- O professor pode informar o endereço comum da aula; não precisa localizar um arquivo técnico.
+
 ## [0.2.3] - 2026-11-24
 
 ### Alterado
@@ -37,4 +49,3 @@ Todas as alterações relevantes do ClassPuente são registradas neste arquivo. 
 ### Adicionado
 
 - Núcleo inicial de leitura do manifesto `classpuente.json` e geração de planos de integração.
-
