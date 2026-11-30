@@ -1,1 +1,18 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Extensão ClassPuente</title><link rel="stylesheet" href="popup.css"></head><body><header><img src="icon-128.png" alt=""><div><strong>Extensão ClassPuente</strong><span>v0.2.1 · Moodle e LTI</span></div></header><main><p>A extensão está instalada. Ela atua somente quando um plano é enviado pelo ClassPuente para uma aba autenticada do Moodle IFSC.</p><p class="safe">Não lê nem armazena sua senha. Atividades novas são preparadas ocultas.</p></main><footer><section class="ifsc"><img src="ifsc-institutional-mark.png" alt="Marca do IFSC"><span><b>Instituto Federal de Santa Catarina</b><small>Câmpus Florianópolis–Continente</small></span></section><section class="dev"><span>Desenvolvido pelo</span><b>Prof. Rogério Bittencourt</b><img src="inovalab-signature.png" alt="INOVALAB"></section><p>Parte do Ecossistema Class</p></footer></body></html>
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Extensão ClassPuente</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><img src="icon-128.png" alt=""><div><strong>Extensão ClassPuente</strong><span>v0.3.0 · Moodle e LTI</span></div></header>
+  <main>
+    <p>A extensão atua quando um plano é enviado pelo ClassPuente para uma aba autenticada do Moodle.</p>
+    <p class="safe">Não lê nem armazena sua senha. Atividades novas são preparadas ocultas.</p>
+    <section class="sites" aria-labelledby="sites-title">
+      <h2 id="sites-title">Sites Moodle autorizados</h2>
+      <div id="site-list"></div>
+      <label for="moodle-url">Adicionar outro Moodle</label>
+      <div class="add-site"><input id="moodle-url" type="url" placeholder="https://moodle.seuif.edu.br"><button id="add-site" type="button">Autorizar</button></div>
+      <p id="site-status" class="status" role="status" hidden></p>
+    </section>
+  </main>
+  <footer><section class="ifsc"><img src="ifsc-institutional-mark.png" alt="Marca do IFSC"><span><b>Instituto Federal de Santa Catarina</b><small>Câmpus Florianópolis–Continente</small></span></section><section class="dev"><span>Desenvolvido pelo</span><b>Prof. Rogério Bittencourt</b><img src="inovalab-signature.png" alt="INOVALAB"></section><p>Parte do Ecossistema Class</p></footer>
+  <script src="popup.js"></script>
+</body></html>

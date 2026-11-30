@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Extensão ClassPuente",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Cria atividades do ClassNotlibro nas salas Moodle escolhidas pelo professor.",
   "icons": {
     "16": "icon-16.png",
@@ -19,8 +19,12 @@
       "128": "icon-128.png"
     }
   },
-  "permissions": ["storage"],
+  "permissions": ["storage", "scripting"],
   "host_permissions": ["https://moodle.ifsc.edu.br/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [{
     "matches": ["https://moodle.ifsc.edu.br/*"],
     "js": ["content.js"],

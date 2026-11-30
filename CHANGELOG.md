@@ -2,6 +2,15 @@
 
 Todas as alterações relevantes do ClassPuente são registradas neste arquivo. O projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.7.0] - 2026-11-30
+
+### Adicionado
+
+- Extensão ClassPuente v0.3.0 com suporte a outras instalações Moodle.
+- Moodle IFSC pré-autorizado e cadastro de domínios adicionais pelo ícone da extensão.
+- Autorização solicitada separadamente para cada domínio, sem pedir acesso geral à navegação do professor.
+- Possibilidade de remover posteriormente a autorização de outro Moodle.
+
 ## [0.6.1] - 2026-11-30
 
 ### Adicionado

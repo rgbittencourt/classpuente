@@ -1,6 +1,6 @@
 # Extensão ClassPuente
 
-Extensão oficial do ClassPuente. Atua somente em `moodle.ifsc.edu.br`, usa a sessão que o professor já abriu e não lê nem armazena a senha.
+Extensão oficial do ClassPuente. O Moodle do IFSC já vem autorizado; outros institutos podem cadastrar e autorizar somente o endereço de sua própria instalação Moodle. A extensão usa a sessão que o professor já abriu e não lê nem armazena a senha.
 
 A extensão utiliza a mesma ponte em arco da marca oficial do ClassPuente no navegador e nas telas de gerenciamento de extensões. Ao clicar no ícone, mostra os créditos institucionais do IFSC, do INOVALAB e de desenvolvimento.
 
@@ -11,6 +11,8 @@ A extensão utiliza a mesma ponte em arco da marca oficial do ClassPuente no nav
 3. Ative **Modo do desenvolvedor**.
 4. Clique em **Carregar sem compactação** e escolha a pasta `classpuente-extensao`.
 5. Volte ao ClassPuente e use **Criar atividade oculta no Moodle**.
+
+Para outro instituto, clique no ícone da extensão, informe o endereço HTTPS do Moodle e escolha **Autorizar**. O navegador pedirá acesso somente àquele domínio.
 
 ## Safari no macOS — homologação temporária
 
