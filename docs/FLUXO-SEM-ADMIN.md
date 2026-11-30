@@ -15,7 +15,7 @@
 
 ## Quando não houver API
 
-O ClassPuente pode operar com a sessão já autenticada do professor por meio de um companheiro de navegador. O professor continua responsável pela confirmação da alteração. Nenhuma senha é copiada para o ClassPuente.
+O ClassPuente pode operar com a sessão já autenticada do professor por meio da **Extensão ClassPuente**. O professor continua responsável pela confirmação da alteração. Nenhuma senha é copiada para o ClassPuente.
 
 ## Operações proibidas
 

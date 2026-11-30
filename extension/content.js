@@ -69,7 +69,7 @@
     const name = field(['#id_name', '[name="name"]']);
     const toolUrl = field(['#id_toolurl', '[name="toolurl"]']);
     const custom = field(['#id_customparameters', '[name="customparameters"]']);
-    if (!name || !toolUrl) return notice('Esta versão do formulário Moodle ainda não é reconhecida pelo companheiro. Nada foi salvo.', true);
+    if (!name || !toolUrl) return notice('Esta versão do formulário Moodle ainda não é reconhecida pela Extensão ClassPuente. Nada foi salvo.', true);
 
     setValue(name, plan.target.title);
     setValue(toolUrl, plan.resource.classnotlibro.launchUrl);
@@ -101,10 +101,10 @@
 
   function notice(message, error) { modal({ title: error ? 'ClassPuente precisa de atenção' : 'ClassPuente', html: `<p>${escapeHtml(message)}</p>`, primary: 'Fechar', onPrimary: () => {} }); }
   function modal({ title, html, primary, onPrimary }) {
-    document.getElementById('classpuente-companion-modal')?.remove();
+    document.getElementById('classpuente-extension-modal')?.remove();
     const host = document.createElement('div');
-    host.id = 'classpuente-companion-modal';
-    host.innerHTML = `<style>#classpuente-companion-modal{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:rgba(10,24,38,.58);font:15px/1.45 system-ui,sans-serif;color:#17342c}#classpuente-companion-modal *{box-sizing:border-box}.cp-box{width:min(620px,calc(100vw - 30px));max-height:calc(100vh - 30px);overflow:auto;background:#fff;border-radius:18px;padding:26px;box-shadow:0 25px 80px rgba(0,0,0,.35)}.cp-box h2{margin:0 0 16px;font:700 27px/1.15 Georgia,serif}.cp-box dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px}.cp-box dt{font-weight:800}.cp-box dd{margin:0;overflow-wrap:anywhere}.cp-safe{padding:12px;background:#dff3ea;border-radius:10px}.cp-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.cp-actions button{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}.cp-cancel{background:#e7eeeb;color:#17342c}.cp-primary{background:#0e6b4f;color:#fff}</style><div class="cp-box" role="dialog" aria-modal="true" aria-labelledby="cp-title"><h2 id="cp-title">${escapeHtml(title)}</h2>${html}<div class="cp-actions"><button class="cp-cancel" type="button">Cancelar</button><button class="cp-primary" type="button">${escapeHtml(primary)}</button></div></div>`;
+    host.id = 'classpuente-extension-modal';
+    host.innerHTML = `<style>#classpuente-extension-modal{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:rgba(10,24,38,.58);font:15px/1.45 system-ui,sans-serif;color:#17342c}#classpuente-extension-modal *{box-sizing:border-box}.cp-box{width:min(620px,calc(100vw - 30px));max-height:calc(100vh - 30px);overflow:auto;background:#fff;border-radius:18px;padding:26px;box-shadow:0 25px 80px rgba(0,0,0,.35)}.cp-box h2{margin:0 0 16px;font:700 27px/1.15 Georgia,serif}.cp-box dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px}.cp-box dt{font-weight:800}.cp-box dd{margin:0;overflow-wrap:anywhere}.cp-safe{padding:12px;background:#dff3ea;border-radius:10px}.cp-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.cp-actions button{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}.cp-cancel{background:#e7eeeb;color:#17342c}.cp-primary{background:#0e6b4f;color:#fff}</style><div class="cp-box" role="dialog" aria-modal="true" aria-labelledby="cp-title"><h2 id="cp-title">${escapeHtml(title)}</h2>${html}<div class="cp-actions"><button class="cp-cancel" type="button">Cancelar</button><button class="cp-primary" type="button">${escapeHtml(primary)}</button></div></div>`;
     document.documentElement.append(host);
     host.querySelector('.cp-cancel').onclick = () => host.remove();
     host.querySelector('.cp-primary').onclick = () => { host.remove(); onPrimary(); };

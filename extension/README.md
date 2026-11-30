@@ -1,13 +1,29 @@
-# ClassPuente — Companheiro Moodle
+# Extensão ClassPuente
 
-Componente do ClassPuente para Chrome e Edge. Ele atua somente em `moodle.ifsc.edu.br`, usa a sessão que o professor já abriu e não lê nem armazena a senha.
+Extensão oficial do ClassPuente. Atua somente em `moodle.ifsc.edu.br`, usa a sessão que o professor já abriu e não lê nem armazena a senha.
 
-## Instalar para homologação
+A extensão utiliza a mesma ponte em arco da marca oficial do ClassPuente no navegador e nas telas de gerenciamento de extensões.
+
+## Chrome e Edge
 
 1. Descompacte o arquivo baixado.
 2. Abra `chrome://extensions` no Chrome ou `edge://extensions` no Edge.
 3. Ative **Modo do desenvolvedor**.
-4. Clique em **Carregar sem compactação** e escolha a pasta `classpuente-companion`.
+4. Clique em **Carregar sem compactação** e escolha a pasta `classpuente-extensao`.
 5. Volte ao ClassPuente e use **Criar atividade oculta no Moodle**.
 
-Antes de salvar, o companheiro mostra a Sala, a seção, o nome e o endereço da aula. A atividade é criada oculta. O professor continua responsável por testá-la e torná-la visível.
+## Safari no macOS — homologação temporária
+
+1. Abra **Safari → Ajustes → Avançado** e marque **Mostrar recursos para desenvolvedores web**.
+2. Em **Safari → Ajustes → Desenvolvedor**, marque **Permitir extensões não assinadas**.
+3. Ainda em **Desenvolvedor**, clique em **Adicionar extensão temporária…**.
+4. Escolha esta pasta ou o arquivo ZIP da Extensão ClassPuente.
+5. Em **Safari → Ajustes → Extensões**, ative **Extensão ClassPuente** e permita o acesso a `moodle.ifsc.edu.br`.
+
+O Safari remove extensões temporárias depois de 24 horas ou quando o navegador é encerrado. Para distribuição permanente é necessário empacotá-la e assiná-la como aplicativo Safari.
+
+## Safari no iPhone e iPad
+
+O iOS não instala esta pasta ou ZIP diretamente. A Apple exige um aplicativo iOS contendo a extensão, criado no Xcode e distribuído por TestFlight ou App Store. O código desta extensão é compartilhável com essa futura versão, mas o pacote iOS ainda não está disponível.
+
+Antes de salvar, a Extensão ClassPuente mostra a Sala, a seção, o nome e o endereço da aula. A atividade é criada oculta. O professor continua responsável por testá-la e torná-la visível.

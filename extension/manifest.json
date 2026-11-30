@@ -1,8 +1,23 @@
 {
   "manifest_version": 3,
-  "name": "ClassPuente — Companheiro Moodle",
-  "version": "0.1.0",
+  "name": "Extensão ClassPuente",
+  "version": "0.2.0",
   "description": "Cria atividades do ClassNotlibro nas salas Moodle escolhidas pelo professor.",
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "action": {
+    "default_title": "Extensão ClassPuente",
+    "default_icon": {
+      "16": "icon-16.png",
+      "32": "icon-32.png",
+      "48": "icon-48.png",
+      "128": "icon-128.png"
+    }
+  },
   "permissions": ["storage"],
   "host_permissions": ["https://moodle.ifsc.edu.br/*"],
   "content_scripts": [{

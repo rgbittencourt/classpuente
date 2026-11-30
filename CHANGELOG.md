@@ -2,11 +2,24 @@
 
 Todas as alterações relevantes do ClassPuente são registradas neste arquivo. O projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.6.0] - 2026-11-30
+
+### Alterado
+
+- “Companheiro Moodle” passa a se chamar oficialmente **Extensão ClassPuente**.
+- Download e documentação atualizados para Extensão ClassPuente v0.2.0.
+- A extensão passa a usar a ponte em arco da marca oficial do ClassPuente nos tamanhos exigidos pelos navegadores.
+
+### Adicionado
+
+- Instruções de homologação temporária no Safari para macOS.
+- Explicação específica para Safari no iPhone e iPad, onde a Apple exige aplicativo iOS e distribuição por Xcode, TestFlight ou App Store.
+
 ## [0.5.0] - 2026-11-30
 
 ### Adicionado
 
-- Primeiro companheiro Moodle instalável para Chrome e Edge, integrante do ClassPuente.
+- Primeira extensão instalável para Chrome e Edge, integrante do ClassPuente.
 - Confirmação dentro da Sala Moodle antes de abrir o formulário de atividade.
 - Preenchimento do nome, lançamento LTI, endereço da aula, identificador, nova janela e visibilidade oculta.
 - Segunda confirmação antes de o Moodle salvar a atividade.
@@ -15,7 +28,7 @@ Todas as alterações relevantes do ClassPuente são registradas neste arquivo. 
 ### Segurança
 
 - O plano viaja no fragmento da URL e não contém senha, cookie ou token Moodle.
-- O companheiro atua somente em `moodle.ifsc.edu.br` e usa a sessão que o professor já abriu.
+- A extensão atua somente em `moodle.ifsc.edu.br` e usa a sessão que o professor já abriu.
 - A atividade nunca é criada visível por esta versão.
 
 ## [0.4.0] - 2026-11-30

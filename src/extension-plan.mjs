@@ -15,7 +15,7 @@ export function decodeCompanionPlan(value) {
   catch { return null; }
 }
 
-export function companionLaunchUrl(plan) {
+export function extensionLaunchUrl(plan) {
   const course = new URL(plan.target.courseUrl);
   course.hash = `classpuente=${encodeCompanionPlan(plan)}`;
   return course.href;
