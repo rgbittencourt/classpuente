@@ -7,6 +7,14 @@ let lessonManifests = [];
 $('loadManifest').addEventListener('click', loadManifest);
 $('preparePlan').addEventListener('click', preparePlan);
 
+const initialParams = new URLSearchParams(location.search);
+const initialSource = initialParams.get('source') || '';
+const initialMoodle = initialParams.get('moodle') || localStorage.getItem('classpuente.moodleCourseUrl') || '';
+const initialSection = initialParams.get('section') || '';
+$('manifestUrl').value = initialSource;
+$('moodleCourseUrl').value = initialMoodle;
+$('section').value = initialSection;
+
 async function loadManifest() {
   setStatus('sourceStatus', 'Lendo o curso…');
   $('lessonStep').hidden = true;
@@ -64,6 +72,7 @@ function preparePlan() {
     section: $('section').value.trim(),
     hiddenInitially: $('hiddenInitially').checked,
   };
+  if (destination.moodleCourseUrl) localStorage.setItem('classpuente.moodleCourseUrl', destination.moodleCourseUrl);
   const plans = [];
   const errors = [];
   for (const manifest of selected) {
@@ -82,6 +91,8 @@ function preparePlan() {
   $('planStep').hidden = false;
   $('planStep').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+
+if (initialSource) loadManifest();
 
 function renderPlan(plans) {
   const summary = $('planSummary');

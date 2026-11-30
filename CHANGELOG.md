@@ -2,6 +2,18 @@
 
 Todas as alterações relevantes do ClassPuente são registradas neste arquivo. O projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.4.0] - 2026-11-30
+
+### Adicionado
+
+- Recebimento direto de cursos e aulas enviados pelo ClassAcervo por endereço seguro.
+- Leitura automática da publicação ao abrir o ClassPuente pelo novo botão **Configurar no Moodle**.
+- Memória local da última Sala Moodle usada, restrita ao navegador do professor.
+
+### Alterado
+
+- O professor não precisa mais copiar o endereço da aula nem localizar o `classpuente.json`.
+
 ## [0.3.0] - 2026-11-30
 
 ### Adicionado

@@ -29,4 +29,3 @@ O ClassAcervo guarda e publica o manifesto junto da aula. O ClassPuente lê esse
 
 O manifesto não contém alunos, anotações, cookies, senhas ou chaves privadas.
 
-
