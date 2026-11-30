@@ -16,6 +16,7 @@ export function validateRequest(request) {
   if (request?.classnotlibro?.enabled && !isHttpUrl(request?.classnotlibro?.launchUrl)) {
     errors.push('classnotlibro.launchUrl é obrigatório quando o ClassNotlibro está habilitado.');
   }
+  if (request?.activity && !isHttpUrl(request?.lti?.launchUrl)) errors.push('lti.launchUrl é obrigatório para atividades.');
   return { ok: errors.length === 0, errors };
 }
 
@@ -55,6 +56,8 @@ export function buildProvisioningPlan(request, capabilities = {}) {
     },
     resource: {
       lessonUrl: request.lessonUrl,
+      activity: request.activity || null,
+      lti: request.lti || (request.classnotlibro?.enabled ? { launchUrl: request.classnotlibro.launchUrl, services: { ags: false, nrps: false, deepLinking: false } } : null),
       classnotlibro: request.classnotlibro?.enabled
         ? { enabled: true, launchUrl: request.classnotlibro.launchUrl }
         : { enabled: false },

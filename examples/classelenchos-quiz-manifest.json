@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "catalog": "ClassAcervo",
+    "generator": "ClassElenchos"
+  },
+  "activity": {
+    "type": "quiz",
+    "id": "tge-quiz-01",
+    "title": "Quiz 1 — Fundamentos da Gestão Educacional",
+    "contentUrl": "https://professor.github.io/curso/atividades/quiz-01.json",
+    "contentVersion": "1.0.0",
+    "graded": true,
+    "maxScore": 10,
+    "attemptLimit": 2
+  },
+  "lti": {
+    "launchUrl": "https://class.example/lti/launch",
+    "services": {
+      "ags": true,
+      "nrps": false,
+      "deepLinking": true
+    }
+  }
+}

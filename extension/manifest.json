@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Extensão ClassPuente",
-  "version": "0.3.0",
-  "description": "Cria atividades do ClassNotlibro nas salas Moodle escolhidas pelo professor.",
+  "version": "0.4.0",
+  "description": "Cria recursos LTI do Ecossistema Class nas salas Moodle escolhidas pelo professor.",
   "icons": {
     "16": "icon-16.png",
     "32": "icon-32.png",

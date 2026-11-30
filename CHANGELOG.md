@@ -2,6 +2,20 @@
 
 Todas as alterações relevantes do ClassPuente são registradas neste arquivo. O projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.8.0] - 2026-11-30
+
+### Adicionado
+
+- Contrato LTI compartilhado para ClassNotlibro, quizzes, exercícios, avaliações, Interlúdio e Uhuu!.
+- Manifesto comum de atividades produzidas pelo ClassElenchos.
+- Parâmetros LTI para tipo, identificador, versão do conteúdo, pontuação máxima e limite de tentativas.
+- Exemplo completo de quiz do ClassElenchos pronto para o ClassPuente.
+- Extensão ClassPuente v0.4.0 com preparação de recursos LTI além do ClassNotlibro.
+
+### Compatibilidade
+
+- Manifestos anteriores do ClassNotlibro continuam aceitos sem alteração nas aulas existentes.
+
 ## [0.7.0] - 2026-11-30
 
 ### Adicionado

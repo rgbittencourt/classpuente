@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ClassPuente — Class para Moodle</title>
-  <link rel="icon" href="assets/classpuente-mark.svg?v=0.7.0" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=0.7.0">
+  <link rel="icon" href="assets/classpuente-mark.svg?v=0.8.0" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=0.8.0">
 </head>
 <body>
   <header class="topbar">
@@ -22,8 +22,8 @@
   <main>
     <section class="hero">
       <p class="eyebrow">Integração assistida</p>
-      <h1>Leve suas aulas ao Moodle sem lidar com a parte técnica.</h1>
-      <p>Escolha um curso publicado pelo ClassAtelier, confira as aulas e prepare a integração com sua sala Moodle.</p>
+      <h1>Leve aulas e atividades ao Moodle sem lidar com a parte técnica.</h1>
+      <p>Escolha uma publicação do Ecossistema Class, confira os recursos e prepare a integração com sua sala Moodle.</p>
     </section>
 
     <section class="companion-card" aria-labelledby="extension-title">
@@ -32,7 +32,7 @@
         <h2 id="extension-title">Extensão ClassPuente</h2>
         <p>Instale uma vez para o ClassPuente preencher e criar atividades na sua sessão Moodle, sem receber sua senha. O IFSC já vem autorizado; outros institutos cadastram apenas o próprio domínio Moodle.</p>
       </div>
-      <a class="download-companion" href="downloads/classpuente-extensao-v0.3.0.zip" download>Baixar Extensão v0.3.0</a>
+      <a class="download-companion" href="downloads/classpuente-extensao-v0.4.0.zip" download>Baixar Extensão v0.4.0</a>
       <div class="browser-guides">
         <details><summary>Chrome ou Edge</summary><ol><li>Descompacte o arquivo.</li><li>Abra <code>chrome://extensions</code> ou <code>edge://extensions</code>.</li><li>Ative <b>Modo do desenvolvedor</b>.</li><li>Escolha <b>Carregar sem compactação</b> e selecione a pasta descompactada.</li></ol></details>
         <details><summary>Safari no macOS — teste temporário</summary><ol><li>Em <b>Safari → Ajustes → Avançado</b>, habilite os recursos para desenvolvedores web.</li><li>Em <b>Ajustes → Desenvolvedor</b>, marque <b>Permitir extensões não assinadas</b>.</li><li>Clique em <b>Adicionar extensão temporária…</b> e escolha a pasta ou o ZIP.</li><li>Em <b>Ajustes → Extensões</b>, ative a Extensão ClassPuente e autorize `moodle.ifsc.edu.br`.</li></ol><p>A instalação temporária é removida depois de 24 horas ou ao encerrar o Safari.</p></details>
@@ -43,10 +43,10 @@
     <section class="card" aria-labelledby="source-title">
       <div class="step">1</div>
       <div class="card-body">
-        <h2 id="source-title">Aula ou curso publicado</h2>
-        <label for="manifestUrl">Cole o endereço da aula ou do curso</label>
+        <h2 id="source-title">Aula, atividade ou curso publicado</h2>
+        <label for="manifestUrl">Cole o endereço da publicação</label>
         <div class="row">
-          <input id="manifestUrl" type="url" placeholder="https://…/aula-01.html ou …/classpuente.json" autocomplete="url">
+          <input id="manifestUrl" type="url" placeholder="https://…/aula.html, …/atividade.json ou …/classpuente.json" autocomplete="url">
           <button id="loadManifest" type="button">Ler publicação</button>
         </div>
         <p class="help">O ClassPuente reconhece automaticamente a escolha feita no ClassAtelier. Ao chegar pelo ClassAcervo, este endereço já vem preenchido e é lido automaticamente.</p>
@@ -57,7 +57,7 @@
     <section id="lessonStep" class="card" aria-labelledby="lesson-title" hidden>
       <div class="step">2</div>
       <div class="card-body">
-        <h2 id="lesson-title">Escolha as aulas</h2>
+        <h2 id="lesson-title">Escolha os recursos</h2>
         <p id="courseTitle" class="course-title"></p>
         <div id="lessonList" class="lesson-list"></div>
       </div>
@@ -103,9 +103,9 @@
         <img src="https://rgbittencourt.github.io/classacervo/assets/brand/inovalab-signature.png" alt="Logotipo completo do INOVALAB">
       </aside>
     </div>
-    <p class="credits-line">Laboratório de Inovação e Tecnologia Educacional <span class="credits-sep" aria-hidden="true">•</span> <a href="https://github.com/rgbittencourt" target="_blank" rel="noreferrer">github.com/rgbittencourt</a> <span class="credits-sep" aria-hidden="true">•</span> ClassPuente v0.7.0 · desenvolvido por Rogério Bittencourt, INOVALAB - IFSC · parte do Ecossistema Class</p>
+    <p class="credits-line">Laboratório de Inovação e Tecnologia Educacional <span class="credits-sep" aria-hidden="true">•</span> <a href="https://github.com/rgbittencourt" target="_blank" rel="noreferrer">github.com/rgbittencourt</a> <span class="credits-sep" aria-hidden="true">•</span> ClassPuente v0.8.0 · desenvolvido por Rogério Bittencourt, INOVALAB - IFSC · parte do Ecossistema Class</p>
   </footer>
-  <script type="module" src="app.js?v=0.7.0"></script>
+  <script type="module" src="app.js?v=0.8.0"></script>
 </body>
 </html>
 

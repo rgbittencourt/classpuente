@@ -2,7 +2,7 @@
 
 Integra o ecossistema Class ao Moodle sem exigir conhecimentos técnicos do professor.
 
-O ClassPuente não cria conteúdo, não corrige atividades e não produz relatórios. Ele prepara a ligação entre uma aula publicada no ClassAcervo, o ClassNotlibro e uma sala Moodle.
+O ClassPuente não cria conteúdo, não corrige atividades e não produz relatórios. Ele prepara a ligação entre publicações do Ecossistema Class — como aulas com ClassNotlibro e atividades do ClassElenchos — e uma sala Moodle.
 
 ## Objetivo do primeiro protótipo
 
@@ -35,5 +35,5 @@ npm run demo
 
 Abra `public/index.html` por um servidor HTTP. Informe o endereço de um `classpuente.json` publicado pelo ClassAtelier. A interface lê as aulas e prepara o plano Moodle, mas ainda não executa alterações externas.
 
-Consulte [docs/ARQUITETURA.md](docs/ARQUITETURA.md), [docs/FLUXO-SEM-ADMIN.md](docs/FLUXO-SEM-ADMIN.md) e [docs/CONTRATO-CLASSACERVO.md](docs/CONTRATO-CLASSACERVO.md).
+Consulte [docs/ARQUITETURA.md](docs/ARQUITETURA.md), [docs/FLUXO-SEM-ADMIN.md](docs/FLUXO-SEM-ADMIN.md), [docs/CONTRATO-CLASSACERVO.md](docs/CONTRATO-CLASSACERVO.md) e [docs/NUCLEO-LTI-COMPARTILHADO.md](docs/NUCLEO-LTI-COMPARTILHADO.md).
 

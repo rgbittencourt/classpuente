@@ -1,3 +1,5 @@
+import { activityManifestToProvisioningRequest, validateActivityManifest } from './lti-contract.mjs';
+
 const SUPPORTED_MANIFEST_VERSION = 1;
 const DEFAULT_CLASSNOTLIBRO_LAUNCH_URL = 'https://caderno-aula-lti-homologacao.vercel.app/lti/launch';
 
@@ -16,6 +18,7 @@ export function validateLessonManifest(manifest) {
 }
 
 export function manifestToProvisioningRequest(manifest, destination) {
+  if (manifest?.activity) return activityManifestToProvisioningRequest(manifest, destination);
   const validation = validateLessonManifest(manifest);
   if (!validation.ok) return { ok: false, errors: validation.errors };
   if (!isHttpUrl(destination?.moodleCourseUrl)) {
@@ -76,6 +79,13 @@ export function readPublishedSource(text, sourceUrl) {
   if (!isHttpUrl(sourceUrl)) return { ok: false, errors: ['O endereço da aula ou do manifesto deve ser HTTP(S).'], manifests: [] };
   let parsed;
   try { parsed = JSON.parse(String(text || '')); } catch { parsed = null; }
+
+  if (parsed && parsed.activity) {
+    const validation = validateActivityManifest(parsed);
+    return validation.ok
+      ? { ok: true, errors: [], courseTitle: parsed.activity.title, manifests: [parsed] }
+      : { ok: false, errors: validation.errors, manifests: [] };
+  }
 
   if (parsed && Array.isArray(parsed.lessons)) {
     const expanded = expandCourseManifest(parsed, sourceUrl);

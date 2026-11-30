@@ -33,8 +33,8 @@ async function loadManifest() {
     renderLessons();
     $('lessonStep').hidden = false;
     $('destinationStep').hidden = false;
-    const enabled = lessonManifests.filter((item) => item.classnotlibro.enabled).length;
-    setStatus('sourceStatus', `${lessonManifests.length} aula(s) encontrada(s); ${enabled} com ClassNotlibro habilitado.`, 'success');
+    const enabled = lessonManifests.filter((item) => item.classnotlibro?.enabled || item.activity).length;
+    setStatus('sourceStatus', `${lessonManifests.length} recurso(s) encontrado(s); ${enabled} preparado(s) para LTI.`, 'success');
   } catch (error) {
     setStatus('sourceStatus', error.message || String(error), 'error');
   }
@@ -52,10 +52,11 @@ function renderLessons() {
     checkbox.dataset.lessonIndex = String(index);
     const content = document.createElement('span');
     const title = document.createElement('strong');
-    title.textContent = manifest.lesson.title;
+    title.textContent = manifest.activity?.title || manifest.lesson?.title || 'Recurso publicado';
     const meta = document.createElement('small');
-    meta.textContent = manifest.classnotlibro.enabled ? 'ClassNotlibro habilitado' : 'Aula convencional';
-    if (manifest.classnotlibro.enabled) meta.className = 'notlibro';
+    const type = manifest.activity?.type || (manifest.classnotlibro?.enabled ? 'classnotlibro' : 'aula');
+    meta.textContent = type === 'classnotlibro' ? 'ClassNotlibro habilitado' : type === 'aula' ? 'Aula convencional' : `Atividade ${type}`;
+    if (type !== 'aula') meta.className = 'notlibro';
     content.append(title, meta);
     label.append(checkbox, content);
     root.appendChild(label);
@@ -104,9 +105,11 @@ function renderPlan(plans) {
     const heading = document.createElement('strong');
     heading.textContent = plan.target.title;
     const detail = document.createElement('span');
-    detail.textContent = `${plan.target.section || 'Seção a escolher'} · ${plan.target.hiddenInitially ? 'oculta' : 'visível'} · ${plan.resource.classnotlibro.enabled ? 'com ClassNotlibro' : 'sem ClassNotlibro'}`;
+    const type = plan.resource.activity?.type || (plan.resource.classnotlibro.enabled ? 'classnotlibro' : 'aula');
+    const grade = plan.resource.activity?.graded ? ` · vale ${plan.resource.activity.maxScore} ponto(s)` : '';
+    detail.textContent = `${plan.target.section || 'Seção a escolher'} · ${plan.target.hiddenInitially ? 'oculta' : 'visível'} · ${type}${grade}`;
     item.append(heading, detail);
-    if (plan.resource.classnotlibro.enabled) {
+    if (plan.resource.classnotlibro.enabled || plan.resource.activity) {
       const create = document.createElement('a');
       create.className = 'moodle-action compact';
       create.href = extensionLaunchUrl(plan);
