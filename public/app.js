@@ -1,5 +1,6 @@
 import { manifestToProvisioningRequest, readPublishedSource } from '../src/catalog.mjs';
 import { buildProvisioningPlan } from '../src/planning.mjs';
+import { companionLaunchUrl } from '../src/companion-plan.mjs';
 
 const $ = (id) => document.getElementById(id);
 let lessonManifests = [];
@@ -105,6 +106,15 @@ function renderPlan(plans) {
     const detail = document.createElement('span');
     detail.textContent = `${plan.target.section || 'Seção a escolher'} · ${plan.target.hiddenInitially ? 'oculta' : 'visível'} · ${plan.resource.classnotlibro.enabled ? 'com ClassNotlibro' : 'sem ClassNotlibro'}`;
     item.append(heading, detail);
+    if (plan.resource.classnotlibro.enabled) {
+      const create = document.createElement('a');
+      create.className = 'moodle-action compact';
+      create.href = companionLaunchUrl(plan);
+      create.target = '_blank';
+      create.rel = 'noreferrer';
+      create.textContent = 'Criar atividade oculta no Moodle ↗';
+      item.append(create);
+    }
     summary.appendChild(item);
   });
   const steps = $('planSteps');

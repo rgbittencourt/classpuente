@@ -2,6 +2,22 @@
 
 Todas as alterações relevantes do ClassPuente são registradas neste arquivo. O projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.5.0] - 2026-11-30
+
+### Adicionado
+
+- Primeiro companheiro Moodle instalável para Chrome e Edge, integrante do ClassPuente.
+- Confirmação dentro da Sala Moodle antes de abrir o formulário de atividade.
+- Preenchimento do nome, lançamento LTI, endereço da aula, identificador, nova janela e visibilidade oculta.
+- Segunda confirmação antes de o Moodle salvar a atividade.
+- Botão **Criar atividade oculta no Moodle** em cada plano com ClassNotlibro.
+
+### Segurança
+
+- O plano viaja no fragmento da URL e não contém senha, cookie ou token Moodle.
+- O companheiro atua somente em `moodle.ifsc.edu.br` e usa a sessão que o professor já abriu.
+- A atividade nunca é criada visível por esta versão.
+
 ## [0.4.0] - 2026-11-30
 
 ### Adicionado

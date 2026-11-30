@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "ClassPuente — Companheiro Moodle",
+  "version": "0.1.0",
+  "description": "Cria atividades do ClassNotlibro nas salas Moodle escolhidas pelo professor.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://moodle.ifsc.edu.br/*"],
+  "content_scripts": [{
+    "matches": ["https://moodle.ifsc.edu.br/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
+}

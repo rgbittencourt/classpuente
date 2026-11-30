@@ -1,0 +1,112 @@
+(() => {
+  const KEY = 'classpuente.pendingPlan';
+  const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+  const incoming = hash.get('classpuente');
+  if (incoming) {
+    const plan = decode(incoming);
+    if (plan && validPlan(plan)) {
+      sessionStorage.setItem(KEY, JSON.stringify(plan));
+      history.replaceState(null, '', location.pathname + location.search);
+      confirmOnCourse(plan);
+    } else notice('Não consegui ler o plano enviado pelo ClassPuente.', true);
+    return;
+  }
+
+  const stored = readStored();
+  if (stored && /\/course\/modedit\.php$/i.test(location.pathname)) fillActivityForm(stored);
+
+  function decode(value) {
+    try {
+      const base = value.replace(/-/g, '+').replace(/_/g, '/');
+      const bytes = Uint8Array.from(atob(base), c => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch { return null; }
+  }
+
+  function validPlan(plan) {
+    try {
+      const course = new URL(plan.target.courseUrl);
+      const lesson = new URL(plan.resource.lessonUrl);
+      const launch = new URL(plan.resource.classnotlibro.launchUrl);
+      return course.hostname === location.hostname && course.protocol === 'https:' && lesson.protocol === 'https:' && launch.protocol === 'https:';
+    } catch { return false; }
+  }
+
+  function readStored() {
+    try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch { return null; }
+  }
+
+  function confirmOnCourse(plan) {
+    const section = findSection(plan.target.section);
+    modal({
+      title: 'ClassPuente vai preparar esta atividade',
+      html: `<p><b>${escapeHtml(plan.target.title)}</b></p><dl><dt>Sala</dt><dd>${escapeHtml(document.querySelector('h1')?.textContent?.trim() || location.href)}</dd><dt>Seção</dt><dd>${escapeHtml(plan.target.section || 'Geral')}</dd><dt>Publicação</dt><dd>${escapeHtml(plan.resource.lessonUrl)}</dd><dt>Visibilidade</dt><dd>Oculta para os estudantes</dd></dl><p class="cp-safe">Nenhuma senha será lida. A atividade permanecerá oculta até você decidir liberá-la.</p>`,
+      primary: 'Continuar e preencher',
+      onPrimary: () => {
+        const courseId = new URL(plan.target.courseUrl).searchParams.get('id');
+        const sectionNumber = sectionNumberOf(section);
+        if (!courseId) return notice('Não encontrei o número desta Sala Moodle.', true);
+        location.href = `${location.origin}/course/modedit.php?add=lti&type=&course=${encodeURIComponent(courseId)}&section=${encodeURIComponent(sectionNumber)}&return=0&sr=0`;
+      },
+    });
+  }
+
+  function findSection(label) {
+    const wanted = normalize(label || 'Geral');
+    const sections = [...document.querySelectorAll('[data-sectionid], li.section, section.course-section')];
+    return sections.find(section => normalize(section.querySelector('.sectionname, h2, h3, [data-region="sectionname"]')?.textContent || '') === wanted)
+      || sections.find(section => normalize(section.textContent || '').includes(wanted))
+      || sections[0] || null;
+  }
+
+  function sectionNumberOf(section) {
+    if (!section) return 0;
+    const raw = section.dataset?.number || section.dataset?.sectionnumber || section.id?.match(/section-(\d+)/)?.[1] || '0';
+    return Number.isFinite(Number(raw)) ? Number(raw) : 0;
+  }
+
+  function fillActivityForm(plan) {
+    const name = field(['#id_name', '[name="name"]']);
+    const toolUrl = field(['#id_toolurl', '[name="toolurl"]']);
+    const custom = field(['#id_customparameters', '[name="customparameters"]']);
+    if (!name || !toolUrl) return notice('Esta versão do formulário Moodle ainda não é reconhecida pelo companheiro. Nada foi salvo.', true);
+
+    setValue(name, plan.target.title);
+    setValue(toolUrl, plan.resource.classnotlibro.launchUrl);
+    if (custom) setValue(custom, `lesson_url=${plan.resource.lessonUrl}\nlesson_id=${plan.source?.lessonId || ''}`);
+
+    const container = field(['#id_launchcontainer', '[name="launchcontainer"]']);
+    if (container) selectByText(container, ['nova janela', 'new window']);
+    const visible = field(['#id_visible', '[name="visible"]']);
+    if (visible) setValue(visible, '0');
+
+    const submit = field(['#id_submitbutton2', '[name="submitbutton2"]', '#id_submitbutton', '[name="submitbutton"]']);
+    modal({
+      title: 'Revise e confirme a criação',
+      html: `<p>O ClassPuente preencheu o formulário. Confira abaixo antes de criar:</p><dl><dt>Nome</dt><dd>${escapeHtml(plan.target.title)}</dd><dt>Aula</dt><dd>${escapeHtml(plan.resource.lessonUrl)}</dd><dt>Abertura</dt><dd>Nova janela</dd><dt>Visibilidade</dt><dd>Oculta</dd></dl><p class="cp-safe">Ao confirmar, o Moodle salvará a atividade. Ela ainda não ficará disponível aos estudantes.</p>`,
+      primary: 'Criar atividade oculta',
+      onPrimary: () => {
+        if (!submit) return notice('O formulário foi preenchido, mas o botão de salvar não foi reconhecido. Revise e salve manualmente.', true);
+        sessionStorage.removeItem(KEY);
+        submit.click();
+      },
+    });
+  }
+
+  function field(selectors) { for (const selector of selectors) { const found = document.querySelector(selector); if (found) return found; } return null; }
+  function setValue(input, value) { input.value = value; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }
+  function selectByText(select, words) { const option = [...select.options].find(o => words.some(word => normalize(o.textContent).includes(normalize(word)))); if (option) setValue(select, option.value); }
+  function normalize(value) { return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function escapeHtml(value) { return String(value || '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char])); }
+
+  function notice(message, error) { modal({ title: error ? 'ClassPuente precisa de atenção' : 'ClassPuente', html: `<p>${escapeHtml(message)}</p>`, primary: 'Fechar', onPrimary: () => {} }); }
+  function modal({ title, html, primary, onPrimary }) {
+    document.getElementById('classpuente-companion-modal')?.remove();
+    const host = document.createElement('div');
+    host.id = 'classpuente-companion-modal';
+    host.innerHTML = `<style>#classpuente-companion-modal{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:rgba(10,24,38,.58);font:15px/1.45 system-ui,sans-serif;color:#17342c}#classpuente-companion-modal *{box-sizing:border-box}.cp-box{width:min(620px,calc(100vw - 30px));max-height:calc(100vh - 30px);overflow:auto;background:#fff;border-radius:18px;padding:26px;box-shadow:0 25px 80px rgba(0,0,0,.35)}.cp-box h2{margin:0 0 16px;font:700 27px/1.15 Georgia,serif}.cp-box dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px}.cp-box dt{font-weight:800}.cp-box dd{margin:0;overflow-wrap:anywhere}.cp-safe{padding:12px;background:#dff3ea;border-radius:10px}.cp-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.cp-actions button{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}.cp-cancel{background:#e7eeeb;color:#17342c}.cp-primary{background:#0e6b4f;color:#fff}</style><div class="cp-box" role="dialog" aria-modal="true" aria-labelledby="cp-title"><h2 id="cp-title">${escapeHtml(title)}</h2>${html}<div class="cp-actions"><button class="cp-cancel" type="button">Cancelar</button><button class="cp-primary" type="button">${escapeHtml(primary)}</button></div></div>`;
+    document.documentElement.append(host);
+    host.querySelector('.cp-cancel').onclick = () => host.remove();
+    host.querySelector('.cp-primary').onclick = () => { host.remove(); onPrimary(); };
+  }
+})();
