@@ -2,7 +2,7 @@
 
 Extensão oficial do ClassPuente. Atua somente em `moodle.ifsc.edu.br`, usa a sessão que o professor já abriu e não lê nem armazena a senha.
 
-A extensão utiliza a mesma ponte em arco da marca oficial do ClassPuente no navegador e nas telas de gerenciamento de extensões.
+A extensão utiliza a mesma ponte em arco da marca oficial do ClassPuente no navegador e nas telas de gerenciamento de extensões. Ao clicar no ícone, mostra os créditos institucionais do IFSC, do INOVALAB e de desenvolvimento.
 
 ## Chrome e Edge
 

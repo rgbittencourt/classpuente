@@ -2,6 +2,14 @@
 
 Todas as alterações relevantes do ClassPuente são registradas neste arquivo. O projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.6.1] - 2026-11-30
+
+### Adicionado
+
+- Extensão ClassPuente v0.2.1 com janela institucional ao clicar no ícone.
+- Rodapé de créditos nas confirmações abertas dentro do Moodle.
+- Marcas do IFSC e do INOVALAB incorporadas ao pacote da extensão.
+
 ## [0.6.0] - 2026-11-30
 
 ### Alterado
