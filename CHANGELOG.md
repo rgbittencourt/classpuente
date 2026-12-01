@@ -2,6 +2,12 @@
 
 Todas as alterações relevantes do ClassPuente são registradas neste arquivo. O projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.9.1] - 2026-12-01
+
+### Corrigido
+
+- barra inferior substituída pelo componente institucional oficial do Ecossistema Class.
+
 ## [0.9.0] - 2026-12-01
 
 ### Alterado
