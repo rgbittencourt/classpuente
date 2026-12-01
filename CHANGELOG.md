@@ -2,6 +2,14 @@
 
 Todas as alterações relevantes do ClassPuente são registradas neste arquivo. O projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.9.0] - 2026-12-01
+
+### Alterado
+
+- interface alinhada ao padrão visual ClassAuthor do Ecossistema Class;
+- cabeçalho positivo, assinatura tipográfica, fundo, componentes e rodapé institucional unificados;
+- acesso ao ClassAtrium acrescentado ao cabeçalho.
+
 ## [0.8.0] - 2026-11-30
 
 ### Adicionado
