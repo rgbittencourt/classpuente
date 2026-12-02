@@ -2,6 +2,13 @@
 
 Todas as alterações relevantes do ClassPuente são registradas neste arquivo. O projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.9.2] - 2026-12-02
+
+### Alterado
+
+- barra inferior substituída pelo componente oficial do Ecossistema Class;
+- créditos passam a reconhecer os Profs. Rogério Bittencourt e Luís Lindner, conforme o ClassAtelier.
+
 ## [0.9.1] - 2026-12-01
 
 ### Corrigido
