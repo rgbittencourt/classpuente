@@ -2,6 +2,12 @@
 
 Todas as alterações relevantes do ClassPuente são registradas neste arquivo. O projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.9.3] - 2026-12-02
+
+### Alterado
+
+- barra inferior alinhada integralmente ao padrão oficial do ClassAtelier.
+
 ## [0.9.2] - 2026-12-02
 
 ### Alterado
