@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.5 — 2026-12-03
+
+- migração assistida de atividades LTI `legacy_unverified` já existentes;
+- preservação integral dos parâmetros personalizados anteriores;
+- salvamento continua exclusivamente sob confirmação do professor no Moodle;
+- Extensão ClassPuente 0.5.5.
+
 ## 0.10.4 — 2026-12-03
 
 - compatibilidade com o campo oculto `launchcontainer` nas atividades LTI pré-configuradas do Moodle 4.5;
