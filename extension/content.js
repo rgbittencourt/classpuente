@@ -13,7 +13,10 @@
   }
 
   const stored = readStored();
-  if (stored && /\/course\/modedit\.php$/i.test(location.pathname)) fillActivityForm(stored);
+  const editParams = new URLSearchParams(location.search);
+  if (stored && /\/course\/modedit\.php$/i.test(location.pathname) && editParams.get('add') === 'lti' && !editParams.has('update')) {
+    fillActivityForm(stored);
+  }
 
   function decode(value) {
     try {
@@ -44,13 +47,42 @@
       title: 'ClassPuente vai preparar esta atividade',
       html: `<p><b>${escapeHtml(plan.target.title)}</b></p><dl><dt>Sala</dt><dd>${escapeHtml(document.querySelector('h1')?.textContent?.trim() || location.href)}</dd><dt>Seção</dt><dd>${escapeHtml(plan.target.section || 'Geral')}</dd><dt>Publicação</dt><dd>${escapeHtml(plan.resource.lessonUrl)}</dd><dt>Visibilidade</dt><dd>Oculta para os estudantes</dd></dl><p class="cp-safe">Nenhuma senha será lida. A atividade permanecerá oculta até você decidir liberá-la.</p>`,
       primary: 'Continuar e preencher',
-      onPrimary: () => {
+      onPrimary: async () => {
         const courseId = new URL(plan.target.courseUrl).searchParams.get('id');
         const sectionNumber = sectionNumberOf(section);
         if (!courseId) return notice('Não encontrei o número desta Sala Moodle.', true);
-        location.href = `${location.origin}/course/modedit.php?add=lti&type=&course=${encodeURIComponent(courseId)}&section=${encodeURIComponent(sectionNumber)}&return=0&sr=0`;
+        const launchUrl = plan.resource.lti?.launchUrl || plan.resource.classnotlibro?.launchUrl;
+        const typeId = await findCourseToolTypeId(courseId, launchUrl);
+        if (!typeId) return notice('Não encontrei neste curso uma ferramenta LTI já configurada para o ClassNotlibro. Abra Mais → Ferramentas externas LTI e confira a ferramenta do curso.', true);
+        location.href = `${location.origin}/course/modedit.php?add=lti&type=${encodeURIComponent(typeId)}&course=${encodeURIComponent(courseId)}&section=${encodeURIComponent(sectionNumber)}&return=0&sr=0`;
       },
     });
+  }
+
+  async function findCourseToolTypeId(courseId, launchUrl) {
+    try {
+      const listResponse = await fetch(`${location.origin}/mod/lti/coursetools.php?id=${encodeURIComponent(courseId)}`, { credentials: 'same-origin' });
+      if (!listResponse.ok) return '';
+      const listDocument = new DOMParser().parseFromString(await listResponse.text(), 'text/html');
+      const candidates = [...listDocument.querySelectorAll('a[href*="coursetooledit.php"][href*="typeid="]')]
+        .map(link => new URL(link.getAttribute('href'), location.origin))
+        .filter((url, index, urls) => urls.findIndex(item => item.searchParams.get('typeid') === url.searchParams.get('typeid')) === index);
+      for (const candidate of candidates) {
+        const response = await fetch(candidate.href, { credentials: 'same-origin' });
+        if (!response.ok) continue;
+        const document = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const configured = document.querySelector('#id_toolurl, [name="toolurl"]')?.value || '';
+        if (sameUrl(configured, launchUrl)) return candidate.searchParams.get('typeid') || '';
+      }
+    } catch {}
+    return '';
+  }
+
+  function sameUrl(left, right) {
+    try {
+      const a = new URL(left); const b = new URL(right);
+      return a.origin === b.origin && a.pathname.replace(/\/$/, '') === b.pathname.replace(/\/$/, '');
+    } catch { return false; }
   }
 
   function findSection(label) {
@@ -71,7 +103,7 @@
     const name = field(['#id_name', '[name="name"]']);
     const toolUrl = field(['#id_toolurl', '[name="toolurl"]']);
     const custom = field(['#id_customparameters', '[name="customparameters"]']);
-    if (!name || !toolUrl) return notice('Esta versão do formulário Moodle ainda não é reconhecida pela Extensão ClassPuente. Nada foi salvo.', true);
+    if (!name) return notice('Esta versão do formulário Moodle ainda não é reconhecida pela Extensão ClassPuente. Nada foi salvo.', true);
 
     setValue(name, plan.target.title);
     const activity = plan.resource.activity || {
@@ -80,7 +112,7 @@
       contentVersion: plan.source?.contentVersion || '', graded: false, maxScore: 0, attemptLimit: 0,
     };
     const launchUrl = plan.resource.lti?.launchUrl || plan.resource.classnotlibro?.launchUrl;
-    setValue(toolUrl, launchUrl);
+    if (toolUrl) setValue(toolUrl, launchUrl);
     if (custom) {
       const params = [
         ['tool_type', activity.type], ['activity_id', activity.id], ['content_url', activity.contentUrl],
@@ -133,7 +165,7 @@
     document.getElementById('classpuente-extension-modal')?.remove();
     const host = document.createElement('div');
     host.id = 'classpuente-extension-modal';
-    host.innerHTML = `<style>#classpuente-extension-modal{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:rgba(10,24,38,.58);font:15px/1.45 system-ui,sans-serif;color:#17342c}#classpuente-extension-modal *{box-sizing:border-box}.cp-box{width:min(620px,calc(100vw - 30px));max-height:calc(100vh - 30px);overflow:auto;background:#fff;border-radius:18px;padding:26px;box-shadow:0 25px 80px rgba(0,0,0,.35)}.cp-box h2{margin:0 0 16px;font:700 27px/1.15 Georgia,serif}.cp-box dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px}.cp-box dt{font-weight:800}.cp-box dd{margin:0;overflow-wrap:anywhere}.cp-safe{padding:12px;background:#dff3ea;border-radius:10px}.cp-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.cp-actions button{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}.cp-cancel{background:#e7eeeb;color:#17342c}.cp-primary{background:#0e6b4f;color:#fff}.cp-credit{margin:16px -26px -26px;padding:10px 26px;background:#14213d;color:#cbd5e4;border-top:3px solid #d3b56e;font-size:10.5px;text-align:center}.cp-credit b{color:#fff}</style><div class="cp-box" role="dialog" aria-modal="true" aria-labelledby="cp-title"><h2 id="cp-title">${escapeHtml(title)}</h2>${html}<div class="cp-actions"><button class="cp-cancel" type="button">Cancelar</button><button class="cp-primary" type="button">${escapeHtml(primary)}</button></div><div class="cp-credit"><b>Extensão ClassPuente v0.5.0</b> · Prof. Rogério Bittencourt · INOVALAB — IFSC, Câmpus Florianópolis–Continente</div></div>`;
+    host.innerHTML = `<style>#classpuente-extension-modal{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:rgba(10,24,38,.58);font:15px/1.45 system-ui,sans-serif;color:#17342c}#classpuente-extension-modal *{box-sizing:border-box}.cp-box{width:min(620px,calc(100vw - 30px));max-height:calc(100vh - 30px);overflow:auto;background:#fff;border-radius:18px;padding:26px;box-shadow:0 25px 80px rgba(0,0,0,.35)}.cp-box h2{margin:0 0 16px;font:700 27px/1.15 Georgia,serif}.cp-box dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px}.cp-box dt{font-weight:800}.cp-box dd{margin:0;overflow-wrap:anywhere}.cp-safe{padding:12px;background:#dff3ea;border-radius:10px}.cp-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.cp-actions button{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}.cp-cancel{background:#e7eeeb;color:#17342c}.cp-primary{background:#0e6b4f;color:#fff}.cp-credit{margin:16px -26px -26px;padding:10px 26px;background:#14213d;color:#cbd5e4;border-top:3px solid #d3b56e;font-size:10.5px;text-align:center}.cp-credit b{color:#fff}</style><div class="cp-box" role="dialog" aria-modal="true" aria-labelledby="cp-title"><h2 id="cp-title">${escapeHtml(title)}</h2>${html}<div class="cp-actions"><button class="cp-cancel" type="button">Cancelar</button><button class="cp-primary" type="button">${escapeHtml(primary)}</button></div><div class="cp-credit"><b>Extensão ClassPuente v0.5.1</b> · Prof. Rogério Bittencourt · INOVALAB — IFSC, Câmpus Florianópolis–Continente</div></div>`;
     document.documentElement.append(host);
     host.querySelector('.cp-cancel').onclick = () => host.remove();
     host.querySelector('.cp-primary').onclick = () => { host.remove(); onPrimary(); };

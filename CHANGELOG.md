@@ -2,6 +2,14 @@
 
 Todas as alterações relevantes do ClassPuente são registradas neste arquivo. O projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.10.1] - 2026-12-03
+
+### Corrigido
+
+- Extensão ClassPuente `0.5.1` localiza e reutiliza a ferramenta LTI 1.3 configurada no próprio curso, exigência do Moodle 4.5;
+- o plano pendente só preenche formulários de criação com `add=lti` e nunca páginas de edição de atividades existentes;
+- formulários vinculados a uma ferramenta de curso não dependem mais do campo manual de URL da ferramenta.
+
 ## [0.10.0] - 2026-12-03
 
 ### Adicionado
