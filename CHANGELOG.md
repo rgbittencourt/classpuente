@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.4 — 2026-12-03
+
+- compatibilidade com o campo oculto `launchcontainer` nas atividades LTI pré-configuradas do Moodle 4.5;
+- Extensão ClassPuente 0.5.4.
+
 ## 0.10.3 — 2026-12-03
 
 - compatibilidade com Moodle que bloqueia a criação manual de atividades LTI;
