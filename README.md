@@ -8,6 +8,8 @@ O ClassPuente não cria conteúdo, não corrige atividades e não produz relató
 
 Desde a versão 0.10.0, atividades novas com ClassNotlibro recebem uma autorização persistente do ClassClavis. O ClassAtrium entrega ao ClassPuente somente uma concessão curta `activity.configure`; a Extensão ClassPuente solicita a autorização já dentro do formulário Moodle e grava `class_activity_id` e `classclavis_grant` nos parâmetros personalizados do LTI. Nenhuma dessas concessões segue no endereço do Moodle.
 
+Para a validação ponta a ponta sem alterar cursos reais, `public/fixtures/oceanografia-classpuente-homologacao.json` reproduz o contrato atual do `classpuente.json` e referencia uma aula pública real exportada pelo ClassAtelier. O arquivo é exclusivo de homologação.
+
 ## Objetivo do primeiro protótipo
 
 O professor informa ou seleciona:

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "catalog": "ClassAcervo",
+    "generator": "ClassAtelier",
+    "courseTitle": "Oceanografia por Satélites — homologação ClassPuente"
+  },
+  "course": {
+    "title": "Oceanografia por Satélites — homologação ClassPuente"
+  },
+  "lessons": [
+    {
+      "id": "oceanografia-radar-aula-1-homologacao",
+      "title": "Fundamentos de radar: como enxergar com micro-ondas e eco",
+      "path": "https://rgbittencourt.github.io/Oceanografia_por_Satelites/Professor/aula-01.html",
+      "contentVersion": "classatelier-aula-lesson",
+      "classnotlibro": {
+        "enabled": true,
+        "launchUrl": "https://caderno-aula-lti-homologacao.vercel.app/lti/launch"
+      }
+    }
+  ]
+}
