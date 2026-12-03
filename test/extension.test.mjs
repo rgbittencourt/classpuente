@@ -27,7 +27,10 @@ test('extensão solicita concessão dentro do Moodle e não a recebe no plano', 
   assert.match(content, /coursetools\.php/);
   assert.match(content, /lti_toolurl/);
   assert.match(content, /editParams\.get\('add'\) === 'lti'/);
-  assert.match(content, /type=\$\{encodeURIComponent\(typeId\)\}/);
+  assert.match(content, /cmDuplicate/);
+  assert.match(content, /phase: 'duplicating'/);
+  assert.match(content, /instructorcustomparameters/);
+  assert.doesNotMatch(content, /modedit\.php\?add=lti&type=/);
   assert.doesNotMatch(content, /add=lti&type=&/);
   assert.doesNotMatch(JSON.stringify(plan), /grantToken/);
 });

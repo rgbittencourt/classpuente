@@ -1,5 +1,6 @@
 (() => {
   const KEY = 'classpuente.pendingPlan';
+  const OPERATION_KEY = 'classpuente.pendingOperation';
   const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
   const incoming = hash.get('classpuente');
   if (incoming) {
@@ -14,7 +15,12 @@
 
   const stored = readStored();
   const editParams = new URLSearchParams(location.search);
-  if (stored && /\/course\/modedit\.php$/i.test(location.pathname) && editParams.get('add') === 'lti' && !editParams.has('update')) {
+  const operation = readOperation();
+  if (stored && operation?.phase === 'duplicating' && /\/course\/view\.php$/i.test(location.pathname)) {
+    continueAfterDuplication(stored, operation);
+  } else if (stored && operation?.phase === 'editing' && /\/course\/modedit\.php$/i.test(location.pathname) && editParams.get('update') === operation.cmid) {
+    fillActivityForm(stored);
+  } else if (stored && /\/course\/modedit\.php$/i.test(location.pathname) && editParams.get('add') === 'lti' && !editParams.has('update')) {
     fillActivityForm(stored);
   }
 
@@ -41,6 +47,10 @@
     try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch { return null; }
   }
 
+  function readOperation() {
+    try { return JSON.parse(sessionStorage.getItem(OPERATION_KEY) || 'null'); } catch { return null; }
+  }
+
   function confirmOnCourse(plan) {
     const section = findSection(plan.target.section);
     modal({
@@ -54,9 +64,46 @@
         const launchUrl = plan.resource.lti?.launchUrl || plan.resource.classnotlibro?.launchUrl;
         const typeId = await findCourseToolTypeId(courseId, launchUrl);
         if (!typeId) return notice('Não encontrei neste curso uma ferramenta LTI já configurada para o ClassNotlibro. Abra Mais → Ferramentas externas LTI e confira a ferramenta do curso.', true);
-        location.href = `${location.origin}/course/modedit.php?add=lti&type=${encodeURIComponent(typeId)}&course=${encodeURIComponent(courseId)}&section=${encodeURIComponent(sectionNumber)}&return=0&sr=0`;
+        const template = await findCourseToolTemplate(typeId, sectionNumber);
+        if (!template) return notice('Encontrei a ferramenta do ClassNotlibro, mas não uma atividade-modelo oculta que possa ser duplicada com segurança neste curso.', true);
+        const existingIds = courseModuleIds();
+        sessionStorage.setItem(OPERATION_KEY, JSON.stringify({ phase: 'duplicating', templateId: template.cmid, existingIds }));
+        location.href = template.duplicateUrl;
       },
     });
+  }
+
+  async function findCourseToolTemplate(typeId, sectionNumber) {
+    const modules = [...document.querySelectorAll('li.modtype_lti[data-id], .modtype_lti[data-id]')]
+      .filter((element, index, all) => all.findIndex(item => item.dataset.id === element.dataset.id) === index);
+    const ordered = [...modules.filter(module => module.closest('[data-sectionid]')?.dataset?.number === String(sectionNumber)), ...modules];
+    for (const module of ordered) {
+      const cmid = module.dataset.id;
+      const duplicate = module.querySelector(`a[data-action="cmDuplicate"][href*="duplicate=${cmid}"]`)
+        || document.querySelector(`a[data-action="cmDuplicate"][href*="duplicate=${cmid}"]`);
+      if (!cmid || !duplicate) continue;
+      try {
+        const response = await fetch(`${location.origin}/course/modedit.php?update=${encodeURIComponent(cmid)}`, { credentials: 'same-origin' });
+        if (!response.ok) continue;
+        const document = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const configuredType = document.querySelector('[name="typeid"]')?.value || '';
+        const visible = document.querySelector('[name="visible"]')?.value;
+        if (configuredType === String(typeId) && visible === '0') return { cmid, duplicateUrl: duplicate.href };
+      } catch {}
+    }
+    return null;
+  }
+
+  function courseModuleIds() {
+    return [...new Set([...document.querySelectorAll('[data-id].modtype_lti, [data-for="cm"][data-id]')].map(item => item.dataset.id).filter(Boolean))];
+  }
+
+  function continueAfterDuplication(plan, operation) {
+    const currentIds = courseModuleIds();
+    const created = currentIds.find(id => !operation.existingIds.includes(id));
+    if (!created) return notice('O Moodle não informou qual atividade foi duplicada. A cópia não será alterada automaticamente.', true);
+    sessionStorage.setItem(OPERATION_KEY, JSON.stringify({ phase: 'editing', cmid: created }));
+    location.href = `${location.origin}/course/modedit.php?update=${encodeURIComponent(created)}`;
   }
 
   async function findCourseToolTypeId(courseId, launchUrl) {
@@ -102,7 +149,7 @@
   async function fillActivityForm(plan) {
     const name = field(['#id_name', '[name="name"]']);
     const toolUrl = field(['#id_toolurl', '[name="toolurl"]']);
-    const custom = field(['#id_customparameters', '[name="customparameters"]']);
+    const custom = field(['#id_customparameters', '[name="customparameters"]', '#id_instructorcustomparameters', '[name="instructorcustomparameters"]']);
     if (!name) return notice('Esta versão do formulário Moodle ainda não é reconhecida pela Extensão ClassPuente. Nada foi salvo.', true);
 
     setValue(name, plan.target.title);
@@ -141,6 +188,7 @@
       onPrimary: () => {
         if (!submit) return notice('O formulário foi preenchido, mas o botão de salvar não foi reconhecido. Revise e salve manualmente.', true);
         sessionStorage.removeItem(KEY);
+        sessionStorage.removeItem(OPERATION_KEY);
         submit.click();
       },
     });
@@ -165,7 +213,7 @@
     document.getElementById('classpuente-extension-modal')?.remove();
     const host = document.createElement('div');
     host.id = 'classpuente-extension-modal';
-    host.innerHTML = `<style>#classpuente-extension-modal{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:rgba(10,24,38,.58);font:15px/1.45 system-ui,sans-serif;color:#17342c}#classpuente-extension-modal *{box-sizing:border-box}.cp-box{width:min(620px,calc(100vw - 30px));max-height:calc(100vh - 30px);overflow:auto;background:#fff;border-radius:18px;padding:26px;box-shadow:0 25px 80px rgba(0,0,0,.35)}.cp-box h2{margin:0 0 16px;font:700 27px/1.15 Georgia,serif}.cp-box dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px}.cp-box dt{font-weight:800}.cp-box dd{margin:0;overflow-wrap:anywhere}.cp-safe{padding:12px;background:#dff3ea;border-radius:10px}.cp-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.cp-actions button{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}.cp-cancel{background:#e7eeeb;color:#17342c}.cp-primary{background:#0e6b4f;color:#fff}.cp-credit{margin:16px -26px -26px;padding:10px 26px;background:#14213d;color:#cbd5e4;border-top:3px solid #d3b56e;font-size:10.5px;text-align:center}.cp-credit b{color:#fff}</style><div class="cp-box" role="dialog" aria-modal="true" aria-labelledby="cp-title"><h2 id="cp-title">${escapeHtml(title)}</h2>${html}<div class="cp-actions"><button class="cp-cancel" type="button">Cancelar</button><button class="cp-primary" type="button">${escapeHtml(primary)}</button></div><div class="cp-credit"><b>Extensão ClassPuente v0.5.2</b> · Prof. Rogério Bittencourt · INOVALAB — IFSC, Câmpus Florianópolis–Continente</div></div>`;
+    host.innerHTML = `<style>#classpuente-extension-modal{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:rgba(10,24,38,.58);font:15px/1.45 system-ui,sans-serif;color:#17342c}#classpuente-extension-modal *{box-sizing:border-box}.cp-box{width:min(620px,calc(100vw - 30px));max-height:calc(100vh - 30px);overflow:auto;background:#fff;border-radius:18px;padding:26px;box-shadow:0 25px 80px rgba(0,0,0,.35)}.cp-box h2{margin:0 0 16px;font:700 27px/1.15 Georgia,serif}.cp-box dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px}.cp-box dt{font-weight:800}.cp-box dd{margin:0;overflow-wrap:anywhere}.cp-safe{padding:12px;background:#dff3ea;border-radius:10px}.cp-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.cp-actions button{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}.cp-cancel{background:#e7eeeb;color:#17342c}.cp-primary{background:#0e6b4f;color:#fff}.cp-credit{margin:16px -26px -26px;padding:10px 26px;background:#14213d;color:#cbd5e4;border-top:3px solid #d3b56e;font-size:10.5px;text-align:center}.cp-credit b{color:#fff}</style><div class="cp-box" role="dialog" aria-modal="true" aria-labelledby="cp-title"><h2 id="cp-title">${escapeHtml(title)}</h2>${html}<div class="cp-actions"><button class="cp-cancel" type="button">Cancelar</button><button class="cp-primary" type="button">${escapeHtml(primary)}</button></div><div class="cp-credit"><b>Extensão ClassPuente v0.5.3</b> · Prof. Rogério Bittencourt · INOVALAB — IFSC, Câmpus Florianópolis–Continente</div></div>`;
     document.documentElement.append(host);
     host.querySelector('.cp-cancel').onclick = () => host.remove();
     host.querySelector('.cp-primary').onclick = () => { host.remove(); onPrimary(); };

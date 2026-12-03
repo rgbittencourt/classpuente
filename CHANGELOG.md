@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.3 — 2026-12-03
+
+- compatibilidade com Moodle que bloqueia a criação manual de atividades LTI;
+- reutilização segura de uma atividade-modelo oculta vinculada à ferramenta do curso;
+- preenchimento de `instructorcustomparameters` nas cópias Moodle 4.5;
+- Extensão ClassPuente 0.5.3.
+
 Todas as alterações relevantes do ClassPuente são registradas neste arquivo. O projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [0.10.2] - 2026-12-03
