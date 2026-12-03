@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Extensão ClassPuente",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Cria recursos LTI do Ecossistema Class nas salas Moodle escolhidas pelo professor.",
   "icons": {
     "16": "icon-16.png",
@@ -20,7 +20,7 @@
     }
   },
   "permissions": ["storage", "scripting"],
-  "host_permissions": ["https://moodle.ifsc.edu.br/*"],
+  "host_permissions": ["https://moodle.ifsc.edu.br/*", "https://classclavis-homologacao.rogerio-bittencourt-1a9.workers.dev/*"],
   "optional_host_permissions": ["https://*/*"],
   "background": {
     "service_worker": "background.js"
@@ -29,5 +29,9 @@
     "matches": ["https://moodle.ifsc.edu.br/*"],
     "js": ["content.js"],
     "run_at": "document_idle"
+  }, {
+    "matches": ["https://rgbittencourt.github.io/classpuente/*"],
+    "js": ["classpuente-bridge.js"],
+    "run_at": "document_start"
   }]
 }

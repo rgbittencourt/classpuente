@@ -2,6 +2,27 @@
 
 Todas as alterações relevantes do ClassPuente são registradas neste arquivo. O projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.10.0] - 2026-12-03
+
+### Adicionado
+
+- integração com a capacidade curta `activity.configure` emitida pelo ClassClavis para o ClassPuente;
+- identificador único `class_activity_id` para cada nova atividade ClassNotlibro;
+- emissão da concessão persistente somente dentro da Extensão ClassPuente, já no formulário Moodle;
+- parâmetros personalizados `class_activity_id` e `classclavis_grant` prontos para entrar no lançamento LTI assinado;
+- ponte local entre a página publicada e a extensão, com credencial mantida apenas no armazenamento de sessão da extensão.
+
+### Segurança
+
+- a concessão persistente não circula no endereço do ClassPuente nem do Moodle;
+- o plano enviado ao Moodle contém somente o identificador não secreto da atividade;
+- a extensão aceita a conexão apenas do ClassClavis de homologação e exige HTTPS;
+- atividades sem autorização válida não são preenchidas como ClassNotlibro.
+
+### Alterado
+
+- Extensão ClassPuente atualizada para `0.5.0`.
+
 ## [0.9.3] - 2026-12-02
 
 ### Alterado

@@ -9,9 +9,10 @@
 5. Ativa ou desativa o ClassNotlibro.
 6. Escolhe a seção, o nome e a visibilidade inicial.
 7. O ClassPuente mostra exatamente o que será criado.
-8. O professor confirma.
-9. A atividade é criada oculta e testada.
-10. O professor decide quando torná-la visível.
+8. Para ClassNotlibro, a extensão solicita ao ClassClavis uma autorização vinculada à nova atividade.
+9. O professor confirma.
+10. A atividade é criada oculta e testada.
+11. O professor decide quando torná-la visível.
 
 ## Quando não houver API
 
@@ -24,4 +25,5 @@ O ClassPuente pode operar com a sessão já autenticada do professor por meio da
 - tornar atividade visível sem confirmação;
 - armazenar senha ou cookie Moodle no servidor;
 - coletar textos das anotações privadas para relatórios.
+- colocar concessões ClassClavis no endereço do Moodle ou no manifesto público.
 

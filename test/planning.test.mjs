@@ -21,11 +21,12 @@ test('usa automação assistida somente quando necessário', () => {
 });
 
 test('gera plano oculto e exige confirmação', () => {
-  const plan = buildProvisioningPlan(request, { authenticatedBrowser: true, teacherCanManageActivities: true });
+  const plan = buildProvisioningPlan({ ...request, authorization: { app: 'classnotlibro', capability: 'notebook.enable', resourceId: 'classnotlibro:activity-001' } }, { authenticatedBrowser: true, teacherCanManageActivities: true });
   assert.equal(plan.status, 'ready');
   assert.equal(plan.target.hiddenInitially, true);
   assert.equal(plan.requiresTeacherConfirmation, true);
   assert.equal(plan.resource.classnotlibro.enabled, true);
+  assert.equal(plan.resource.authorization.resourceId, 'classnotlibro:activity-001');
 });
 
 test('rejeita ClassNotlibro sem endereço de lançamento', () => {

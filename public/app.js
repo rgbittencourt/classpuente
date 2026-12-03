@@ -1,9 +1,19 @@
 import { manifestToProvisioningRequest, readPublishedSource } from '../src/catalog.mjs';
 import { buildProvisioningPlan } from '../src/planning.mjs';
 import { extensionLaunchUrl } from '../src/extension-plan.mjs';
+import { bridgeAuthorizationToExtension, importClassClavisAuthorization, prepareActivityAuthorization } from '../src/classclavis-authorization.mjs';
 
 const $ = (id) => document.getElementById(id);
 let lessonManifests = [];
+let classClavisConnection = null;
+let extensionAuthorization = Promise.resolve(false);
+
+try {
+  classClavisConnection = importClassClavisAuthorization();
+  extensionAuthorization = bridgeAuthorizationToExtension(classClavisConnection);
+} catch {
+  extensionAuthorization = Promise.resolve(false);
+}
 
 $('loadManifest').addEventListener('click', loadManifest);
 $('preparePlan').addEventListener('click', preparePlan);
@@ -63,7 +73,7 @@ function renderLessons() {
   });
 }
 
-function preparePlan() {
+async function preparePlan() {
   $('planStep').hidden = true;
   const selected = [...document.querySelectorAll('[data-lesson-index]:checked')]
     .map((input) => lessonManifests[Number(input.dataset.lessonIndex)]);
@@ -77,10 +87,16 @@ function preparePlan() {
   if (destination.moodleCourseUrl) localStorage.setItem('classpuente.moodleCourseUrl', destination.moodleCourseUrl);
   const plans = [];
   const errors = [];
+  if (selected.some((manifest) => manifest.activity?.type === 'classnotlibro' || manifest.classnotlibro?.enabled)) {
+    if (!classClavisConnection) return setStatus('planStatus', 'Abra o ClassPuente pelo ClassAtrium para autorizar a criação do ClassNotlibro.', 'error');
+    try { await extensionAuthorization; }
+    catch { return setStatus('planStatus', 'A Extensão ClassPuente precisa estar instalada e atualizada para autorizar esta atividade.', 'error'); }
+  }
   for (const manifest of selected) {
     const converted = manifestToProvisioningRequest(manifest, destination);
     if (!converted.ok) { errors.push(...converted.errors); continue; }
-    const plan = buildProvisioningPlan(converted.request, {
+    const request = prepareActivityAuthorization(converted.request);
+    const plan = buildProvisioningPlan(request, {
       authenticatedBrowser: true,
       teacherCanManageActivities: true,
     });

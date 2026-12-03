@@ -43,3 +43,14 @@ Se a versão não for reconhecida, o ClassPuente não tenta clicar às cegas: pr
 - ClassGradus trata aplicação, avaliação e notas.
 - ClassSaga recebe eventos e gera relatórios.
 
+## Autorização de uma atividade ClassNotlibro
+
+1. O ClassAtrium solicita ao ClassClavis uma concessão curta para o público `classpuente` e a capacidade `activity.configure`.
+2. O ClassPuente remove essa concessão do fragmento imediatamente e a transfere localmente para a Extensão ClassPuente.
+3. O plano enviado ao Moodle contém somente um `resourceId` único e não secreto; nenhum token segue na URL.
+4. Dentro do formulário Moodle, a extensão solicita ao ClassClavis a autorização persistente da atividade.
+5. A extensão preenche `class_activity_id` e `classclavis_grant` nos parâmetros personalizados do LTI.
+6. O Moodle entrega esses valores ao ClassNotlibro dentro do `id_token` assinado.
+
+A concessão curta fica somente no armazenamento de sessão da extensão. A concessão persistente existe no ClassClavis e na configuração LTI da atividade; ela não é gravada no ClassAcervo, no manifesto da aula ou no plano transportado pela URL.
+

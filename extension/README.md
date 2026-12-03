@@ -1,8 +1,12 @@
 # Extensão ClassPuente
 
+**Versão:** 0.5.0
+
 Extensão oficial do ClassPuente. O Moodle do IFSC já vem autorizado; outros institutos podem cadastrar e autorizar somente o endereço de sua própria instalação Moodle. A extensão usa a sessão que o professor já abriu e não lê nem armazena a senha.
 
 A extensão utiliza a mesma ponte em arco da marca oficial do ClassPuente no navegador e nas telas de gerenciamento de extensões. Ao clicar no ícone, mostra os créditos institucionais do IFSC, do INOVALAB e de desenvolvimento.
+
+Para atividades ClassNotlibro, a versão 0.5.0 recebe localmente uma concessão curta do ClassPuente e solicita ao ClassClavis a autorização vinculada à atividade. A concessão fica somente no armazenamento de sessão da extensão e não aparece no endereço do Moodle.
 
 ## Chrome e Edge
 

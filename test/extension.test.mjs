@@ -4,7 +4,7 @@ import { decodeCompanionPlan, encodeCompanionPlan, extensionLaunchUrl } from '..
 
 const plan = {
   target: { courseUrl: 'https://moodle.ifsc.edu.br/course/view.php?id=2615', section: 'Semana 1', title: 'Aula 1 (c/ ClassNotlibro)', hiddenInitially: true },
-  resource: { lessonUrl: 'https://professor.github.io/curso/aula-01.html', classnotlibro: { enabled: true, launchUrl: 'https://classnotlibro.example/lti/launch' } },
+  resource: { lessonUrl: 'https://professor.github.io/curso/aula-01.html', classnotlibro: { enabled: true, launchUrl: 'https://classnotlibro.example/lti/launch' }, authorization: { app: 'classnotlibro', capability: 'notebook.enable', resourceId: 'classnotlibro:activity-001' } },
 };
 
 test('plano da extensão conserva URLs e acentos', () => {
@@ -16,4 +16,13 @@ test('abertura do Moodle leva o plano sem expor senha', () => {
   assert.equal(url.origin, 'https://moodle.ifsc.edu.br');
   assert.match(url.hash, /^#classpuente=/);
   assert.doesNotMatch(url.href, /password|token/i);
+  assert.doesNotMatch(url.href, /classclavis_grant|puente-grant/i);
+});
+
+test('extensão solicita concessão dentro do Moodle e não a recebe no plano', async () => {
+  const content = await import('node:fs/promises').then(({ readFile }) => readFile(new URL('../extension/content.js', import.meta.url), 'utf8'));
+  assert.match(content, /issue-activity-authorization/);
+  assert.match(content, /class_activity_id/);
+  assert.match(content, /classclavis_grant/);
+  assert.doesNotMatch(JSON.stringify(plan), /grantToken/);
 });

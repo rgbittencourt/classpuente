@@ -61,6 +61,7 @@ export function buildProvisioningPlan(request, capabilities = {}) {
       classnotlibro: request.classnotlibro?.enabled
         ? { enabled: true, launchUrl: request.classnotlibro.launchUrl }
         : { enabled: false },
+      authorization: request.authorization || null,
     },
     warnings,
     steps: stepsFor(method, request),

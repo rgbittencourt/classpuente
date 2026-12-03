@@ -1,8 +1,12 @@
 # ClassPuente
 
+**Versão:** 0.10.0
+
 Integra o ecossistema Class ao Moodle sem exigir conhecimentos técnicos do professor.
 
 O ClassPuente não cria conteúdo, não corrige atividades e não produz relatórios. Ele prepara a ligação entre publicações do Ecossistema Class — como aulas com ClassNotlibro e atividades do ClassElenchos — e uma sala Moodle.
+
+Desde a versão 0.10.0, atividades novas com ClassNotlibro recebem uma autorização persistente do ClassClavis. O ClassAtrium entrega ao ClassPuente somente uma concessão curta `activity.configure`; a Extensão ClassPuente solicita a autorização já dentro do formulário Moodle e grava `class_activity_id` e `classclavis_grant` nos parâmetros personalizados do LTI. Nenhuma dessas concessões segue no endereço do Moodle.
 
 ## Objetivo do primeiro protótipo
 
