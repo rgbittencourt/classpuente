@@ -1,6 +1,6 @@
 # ClassPuente
 
-**Versão:** 0.10.1
+**Versão:** 0.10.2
 
 Integra o ecossistema Class ao Moodle sem exigir conhecimentos técnicos do professor.
 

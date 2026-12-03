@@ -2,6 +2,12 @@
 
 Todas as alterações relevantes do ClassPuente são registradas neste arquivo. O projeto segue o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.10.2] - 2026-12-03
+
+### Corrigido
+
+- Extensão ClassPuente `0.5.2` reconhece o campo `lti_toolurl` do Moodle 4.5 ao localizar a ferramenta LTI do curso.
+
 ## [0.10.1] - 2026-12-03
 
 ### Corrigido
