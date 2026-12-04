@@ -1,6 +1,6 @@
 # ClassPuente
 
-**Versão:** 0.11.2
+**Versão:** 0.12.0
 
 Integra o ecossistema Class ao Moodle sem exigir conhecimentos técnicos do professor.
 
@@ -17,6 +17,8 @@ Na versão 0.11.0, o professor informa no ClassPuente a data oficial de encerram
 Na versão 0.11.1, com a Extensão 0.6.1, a migração legada também prepara `period_end`. Atividades já autorizadas podem receber somente a data; atividades ainda não autorizadas recebem autorização e data na mesma revisão. A extensão valida a data, preserva os demais parâmetros e não salva o formulário automaticamente.
 
 A versão 0.11.2 publica a Extensão 0.6.2, que corrige a leitura da data no momento da confirmação do diálogo.
+
+Desde a versão 0.12.0, a CAPA do ClassPuente somente libera as funções de integração depois de validar no ClassClavis uma concessão curta `activity.configure`. Abrir o endereço diretamente mostra apenas a portaria e encaminha ao ClassAtrium. Assinatura, prazo, público, capacidade e licença vigente são conferidos no servidor; a extensão continua exigindo a mesma concessão para operações sensíveis. Quando o acesso começou no ClassAcervo, os parâmetros não sigilosos da aula são preservados localmente por no máximo dez minutos e restaurados depois da autorização.
 
 Para a validação ponta a ponta sem alterar cursos reais, `public/fixtures/oceanografia-classpuente-homologacao.json` reproduz o contrato atual do `classpuente.json` e referencia uma aula pública real exportada pelo ClassAtelier. O arquivo é exclusivo de homologação.
 

@@ -1,25 +1,18 @@
 import { manifestToProvisioningRequest, readPublishedSource } from '../src/catalog.mjs';
 import { buildProvisioningPlan } from '../src/planning.mjs';
 import { extensionLaunchUrl } from '../src/extension-plan.mjs';
-import { bridgeAuthorizationToExtension, importClassClavisAuthorization, prepareActivityAuthorization } from '../src/classclavis-authorization.mjs';
+import { bridgeAuthorizationToExtension, consumePendingLaunch, importClassClavisAuthorization, prepareActivityAuthorization, rememberPendingLaunch, verifyClassClavisAuthorization } from '../src/classclavis-authorization.mjs';
 
 const $ = (id) => document.getElementById(id);
 let lessonManifests = [];
 let classClavisConnection = null;
 let extensionAuthorization = Promise.resolve(false);
 
-try {
-  classClavisConnection = importClassClavisAuthorization();
-  extensionAuthorization = bridgeAuthorizationToExtension(classClavisConnection);
-} catch {
-  extensionAuthorization = Promise.resolve(false);
-}
-
 $('loadManifest').addEventListener('click', loadManifest);
 $('preparePlan').addEventListener('click', preparePlan);
 
 const initialParams = new URLSearchParams(location.search);
-const initialSource = initialParams.get('source') || '';
+let initialSource = initialParams.get('source') || '';
 const initialMoodle = initialParams.get('moodle') || localStorage.getItem('classpuente.moodleCourseUrl') || '';
 const initialSection = initialParams.get('section') || '';
 const initialPeriodEnd = initialParams.get('period_end') || localStorage.getItem('classpuente.periodEnd') || '';
@@ -27,6 +20,36 @@ $('manifestUrl').value = initialSource;
 $('moodleCourseUrl').value = initialMoodle;
 $('section').value = initialSection;
 $('periodEnd').value = initialPeriodEnd;
+
+initializeAuthorizedAccess();
+
+async function initializeAuthorizedAccess() {
+  const gate = $('accessGate');
+  const workspace = $('protectedApp');
+  try {
+    classClavisConnection = importClassClavisAuthorization();
+    await verifyClassClavisAuthorization(classClavisConnection);
+    const pending = consumePendingLaunch();
+    initialSource ||= pending.source || '';
+    $('manifestUrl').value ||= initialSource;
+    $('moodleCourseUrl').value ||= pending.moodle || '';
+    $('section').value ||= pending.section || '';
+    $('periodEnd').value ||= pending.period_end || '';
+    extensionAuthorization = bridgeAuthorizationToExtension(classClavisConnection);
+    gate.hidden = true;
+    workspace.hidden = false;
+    if (initialSource) loadManifest();
+  } catch (error) {
+    rememberPendingLaunch(location.search);
+    classClavisConnection = null;
+    extensionAuthorization = Promise.resolve(false);
+    workspace.hidden = true;
+    gate.hidden = false;
+    $('accessGateMessage').textContent = error?.message === 'classclavis_authorization_missing'
+      ? 'Abra o ClassPuente pelo ClassAtrium. O link direto não libera as funções de integração.'
+      : 'A autorização está ausente, expirada ou foi revogada. Volte ao ClassAtrium para solicitar um novo acesso.';
+  }
+}
 
 async function loadManifest() {
   setStatus('sourceStatus', 'Lendo o curso…');
@@ -113,8 +136,6 @@ async function preparePlan() {
   $('planStep').hidden = false;
   $('planStep').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-
-if (initialSource) loadManifest();
 
 function renderPlan(plans) {
   const summary = $('planSummary');

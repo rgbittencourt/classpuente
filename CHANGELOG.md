@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0 — 2026-12-04
+
+- protege a CAPA: o link direto não libera mais as funções de integração;
+- valida no ClassClavis assinatura, prazo, público `classpuente`, capacidade `activity.configure` e licença vigente;
+- encaminha acessos ausentes, expirados ou revogados de volta ao ClassAtrium;
+- preserva por até dez minutos o encaminhamento não sigiloso iniciado no ClassAcervo;
+- mantém uma segunda validação no servidor antes das operações sensíveis executadas pela extensão.
+
 ## 0.11.2 — 2026-12-03
 
 - Extensão ClassPuente `0.6.2`;
