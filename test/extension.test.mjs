@@ -34,8 +34,14 @@ test('extensão solicita concessão dentro do Moodle e não a recebe no plano', 
   assert.match(content, /instructorcustomparameters/);
   assert.match(content, /container\?\.tagName === 'SELECT'/);
   assert.match(content, /offerLegacyMigration/);
-  assert.match(content, /Migrar autorização com ClassPuente/);
-  assert.match(content, /current\.trimEnd\(\)/);
+  assert.match(content, /Migrar atividade com ClassPuente/);
+  assert.match(content, /Adicionar data com ClassPuente/);
+  assert.match(content, /cp-period-end/);
+  assert.match(content, /isIsoDate\(periodEnd\)/);
+  assert.match(content, /period_end=\$\{periodEnd\}/);
+  assert.match(content, /hasActivityId !== hasGrant/);
+  assert.match(content, /filter\(line => !\/\^\\s\*period_end/);
+  assert.match(content, /retainedParameters/);
   assert.match(content, /Salvar e mostrar/);
   assert.doesNotMatch(content, /modedit\.php\?add=lti&type=/);
   assert.doesNotMatch(content, /add=lti&type=&/);

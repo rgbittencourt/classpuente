@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.1 — 2026-12-03
+
+- Extensão ClassPuente `0.6.1` com preenchimento assistido de `period_end` em atividades legadas;
+- suporte a atividades já autorizadas que precisam somente da data oficial de encerramento;
+- validação estrita da data antes de alterar o campo de parâmetros personalizados;
+- parâmetros existentes preservados, sem duplicar `period_end` e sem salvamento automático;
+- autorizações incompletas continuam bloqueando a migração.
+
 ## 0.11.0 — 2026-12-03
 
 - campo para o professor informar a data de encerramento do período letivo;
