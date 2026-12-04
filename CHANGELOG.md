@@ -7,6 +7,7 @@
 - encaminha acessos ausentes, expirados ou revogados de volta ao ClassAtrium;
 - preserva por até dez minutos o encaminhamento não sigiloso iniciado no ClassAcervo;
 - mantém uma segunda validação no servidor antes das operações sensíveis executadas pela extensão.
+- documenta a concessão de cinco minutos, o handoff de dez minutos e a validade própria da autorização de atividade.
 
 ## 0.11.2 — 2026-12-03
 

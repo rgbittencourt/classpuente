@@ -1,5 +1,9 @@
 # ClassPuente
 
+## Prazos do acesso protegido
+
+O card do ClassAtrium entrega ao ClassPuente uma concessão de abertura válida por cinco minutos. Se o fluxo precisar retornar ao Atrium, o Puente conserva apenas a intenção de retorno por no máximo dez minutos. Os dois prazos existem somente para concluir o redirecionamento: não são duração da licença do professor nem autorização permanente da atividade. Ao vencer, o usuário reabre o Puente pelo Atrium. A referência completa está em [Prazos, validades e janelas de segurança](https://github.com/rgbittencourt/classclavis/blob/main/docs/PRAZOS-E-VALIDADES.md).
+
 **Versão:** 0.12.0
 
 Integra o ecossistema Class ao Moodle sem exigir conhecimentos técnicos do professor.

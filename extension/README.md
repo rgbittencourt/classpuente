@@ -1,5 +1,9 @@
 # Extensão ClassPuente
 
+## Validades
+
+A concessão usada para conectar a CAPA à extensão dura cinco minutos e serve somente ao transporte inicial. A autorização de uma atividade possui validade própria, explicitamente escolhida pelo professor; quando a API não recebe uma data, a sugestão técnica é de 30 dias. Nenhum desses valores amplia a licença de uso do professor. Consulte a explicação canônica em [Prazos, validades e janelas de segurança](https://github.com/rgbittencourt/classclavis/blob/main/docs/PRAZOS-E-VALIDADES.md).
+
 **Versão:** 0.6.2
 
 Extensão oficial do ClassPuente. O Moodle do IFSC já vem autorizado; outros institutos podem cadastrar e autorizar somente o endereço de sua própria instalação Moodle. A extensão usa a sessão que o professor já abriu e não lê nem armazena a senha.
