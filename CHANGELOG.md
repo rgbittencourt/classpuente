@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.0 — 2026-12-03
+
+- campo para o professor informar a data de encerramento do período letivo;
+- validação estrita da data antes de preparar uma atividade ClassNotlibro;
+- envio do parâmetro LTI `period_end` pela Extensão ClassPuente 0.6.0;
+- fluxo sem dependência de ação do administrador Moodle;
+- migrações legadas continuam preservando todos os parâmetros existentes.
+
 ## 0.10.5 — 2026-12-03
 
 - migração assistida de atividades LTI `legacy_unverified` já existentes;

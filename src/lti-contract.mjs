@@ -49,6 +49,7 @@ export function activityManifestToProvisioningRequest(manifest, destination) {
         },
       },
       classnotlibro: activity.type === 'classnotlibro' ? { enabled: true, launchUrl: manifest.lti.launchUrl } : { enabled: false },
+      retention: activity.type === 'classnotlibro' ? { periodEnd: destination.periodEnd || '' } : null,
       source: {
         catalog: manifest.source?.catalog || 'ClassAcervo',
         lessonId: String(activity.id),
@@ -78,6 +79,7 @@ export function buildLtiCustomParameters(request) {
     attempt_limit: String(activity.attemptLimit || 0),
   };
   if (activity.type === 'classnotlibro') params.lesson_url = activity.contentUrl;
+  if (activity.type === 'classnotlibro' && request.retention?.periodEnd) params.period_end = request.retention.periodEnd;
   return params;
 }
 

@@ -35,3 +35,10 @@ test('rejeita avaliação com nota máxima inválida', () => {
   const bad = structuredClone(quiz); bad.activity.maxScore = 0;
   assert.equal(validateActivityManifest(bad).ok, false);
 });
+
+test('envia period_end somente para atividade ClassNotlibro', () => {
+  const notebook = structuredClone(quiz);
+  notebook.activity = { ...notebook.activity, type: 'classnotlibro', graded: false, maxScore: 0 };
+  const request = activityManifestToProvisioningRequest(notebook, { moodleCourseUrl: 'https://moodle.ifsc.edu.br/course/view.php?id=2615', periodEnd: '2026-12-20' }).request;
+  assert.equal(buildLtiCustomParameters(request).period_end, '2026-12-20');
+});

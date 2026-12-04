@@ -4,7 +4,7 @@ import { decodeCompanionPlan, encodeCompanionPlan, extensionLaunchUrl } from '..
 
 const plan = {
   target: { courseUrl: 'https://moodle.ifsc.edu.br/course/view.php?id=2615', section: 'Semana 1', title: 'Aula 1 (c/ ClassNotlibro)', hiddenInitially: true },
-  resource: { lessonUrl: 'https://professor.github.io/curso/aula-01.html', classnotlibro: { enabled: true, launchUrl: 'https://classnotlibro.example/lti/launch' }, authorization: { app: 'classnotlibro', capability: 'notebook.enable', resourceId: 'classnotlibro:activity-001' } },
+  resource: { lessonUrl: 'https://professor.github.io/curso/aula-01.html', classnotlibro: { enabled: true, launchUrl: 'https://classnotlibro.example/lti/launch' }, authorization: { app: 'classnotlibro', capability: 'notebook.enable', resourceId: 'classnotlibro:activity-001' }, retention: { periodEnd: '2026-12-20' } },
 };
 
 test('plano da extensão conserva URLs e acentos', () => {
@@ -24,6 +24,7 @@ test('extensão solicita concessão dentro do Moodle e não a recebe no plano', 
   assert.match(content, /issue-activity-authorization/);
   assert.match(content, /class_activity_id/);
   assert.match(content, /classclavis_grant/);
+  assert.match(content, /period_end/);
   assert.match(content, /coursetools\.php/);
   assert.match(content, /lti_toolurl/);
   assert.match(content, /editParams\.get\('add'\) === 'lti'/);

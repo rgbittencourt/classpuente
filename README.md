@@ -1,6 +1,6 @@
 # ClassPuente
 
-**Versão:** 0.10.5
+**Versão:** 0.11.0
 
 Integra o ecossistema Class ao Moodle sem exigir conhecimentos técnicos do professor.
 
@@ -11,6 +11,8 @@ Desde a versão 0.10.0, atividades novas com ClassNotlibro recebem uma autoriza�
 No Moodle 4.5 do IFSC, a Extensão 0.5.3 reutiliza uma atividade-modelo oculta vinculada à ferramenta LTI do curso. Isso contorna, sem permissão administrativa, o bloqueio à criação manual e a ausência da ferramenta no seletor de atividades.
 
 Desde a Extensão 0.5.5, o professor também pode abrir a configuração de uma atividade LTI legada e preparar sua migração. O botão acrescenta somente `class_activity_id` e `classclavis_grant`, preserva todos os parâmetros existentes e nunca salva o formulário sem confirmação explícita.
+
+Na versão 0.11.0, o professor informa no ClassPuente a data oficial de encerramento do período letivo. A Extensão 0.6.0 grava `period_end` nos parâmetros personalizados da nova atividade, permitindo ao ClassNotlibro calcular período letivo mais 365 dias sem ação do administrador Moodle.
 
 Para a validação ponta a ponta sem alterar cursos reais, `public/fixtures/oceanografia-classpuente-homologacao.json` reproduz o contrato atual do `classpuente.json` e referencia uma aula pública real exportada pelo ClassAtelier. O arquivo é exclusivo de homologação.
 

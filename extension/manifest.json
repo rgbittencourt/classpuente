@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Extensão ClassPuente",
-  "version": "0.5.5",
+  "version": "0.6.0",
   "description": "Cria recursos LTI do Ecossistema Class nas salas Moodle escolhidas pelo professor.",
   "icons": {
     "16": "icon-16.png",

@@ -22,9 +22,11 @@ const initialParams = new URLSearchParams(location.search);
 const initialSource = initialParams.get('source') || '';
 const initialMoodle = initialParams.get('moodle') || localStorage.getItem('classpuente.moodleCourseUrl') || '';
 const initialSection = initialParams.get('section') || '';
+const initialPeriodEnd = initialParams.get('period_end') || localStorage.getItem('classpuente.periodEnd') || '';
 $('manifestUrl').value = initialSource;
 $('moodleCourseUrl').value = initialMoodle;
 $('section').value = initialSection;
+$('periodEnd').value = initialPeriodEnd;
 
 async function loadManifest() {
   setStatus('sourceStatus', 'Lendo o curso…');
@@ -83,8 +85,10 @@ async function preparePlan() {
     moodleCourseUrl: $('moodleCourseUrl').value.trim(),
     section: $('section').value.trim(),
     hiddenInitially: $('hiddenInitially').checked,
+    periodEnd: $('periodEnd').value,
   };
   if (destination.moodleCourseUrl) localStorage.setItem('classpuente.moodleCourseUrl', destination.moodleCourseUrl);
+  if (destination.periodEnd) localStorage.setItem('classpuente.periodEnd', destination.periodEnd);
   const plans = [];
   const errors = [];
   if (selected.some((manifest) => manifest.activity?.type === 'classnotlibro' || manifest.classnotlibro?.enabled)) {

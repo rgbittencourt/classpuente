@@ -40,8 +40,9 @@
       const lesson = new URL(plan.resource.lessonUrl);
       const launch = new URL(plan.resource.lti?.launchUrl || plan.resource.classnotlibro?.launchUrl);
       const authorization = plan.resource.authorization;
+      const periodEndValid = !plan.resource.classnotlibro?.enabled || /^\d{4}-\d{2}-\d{2}$/.test(plan.resource.retention?.periodEnd || '');
       const authorizationValid = !plan.resource.classnotlibro?.enabled || (authorization?.app === 'classnotlibro' && authorization?.capability === 'notebook.enable' && /^[A-Za-z0-9._:-]{6,160}$/.test(authorization?.resourceId || '') && !authorization?.grantToken);
-      return course.hostname === location.hostname && course.protocol === 'https:' && lesson.protocol === 'https:' && launch.protocol === 'https:' && authorizationValid;
+      return course.hostname === location.hostname && course.protocol === 'https:' && lesson.protocol === 'https:' && launch.protocol === 'https:' && authorizationValid && periodEndValid;
     } catch { return false; }
   }
 
@@ -175,7 +176,7 @@
         let issued;
         try { issued = await requestActivityAuthorization(plan.resource.authorization.resourceId); }
         catch (error) { return notice(`Não foi possível autorizar esta atividade no ClassClavis: ${error.message || error}`, true); }
-        params.push(['lesson_url', activity.contentUrl], ['class_activity_id', issued.resourceId], ['classclavis_grant', issued.grantToken]);
+        params.push(['lesson_url', activity.contentUrl], ['period_end', plan.resource.retention.periodEnd], ['class_activity_id', issued.resourceId], ['classclavis_grant', issued.grantToken]);
       }
       setValue(custom, params.map(([key, value]) => `${key}=${value}`).join('\n'));
     }
@@ -188,7 +189,7 @@
     const submit = field(['#id_submitbutton2', '[name="submitbutton2"]', '#id_submitbutton', '[name="submitbutton"]']);
     modal({
       title: 'Revise e confirme a criação',
-      html: `<p>O ClassPuente preencheu o formulário. Confira abaixo antes de criar:</p><dl><dt>Nome</dt><dd>${escapeHtml(plan.target.title)}</dd><dt>Tipo</dt><dd>${escapeHtml(activity.type)}</dd><dt>Conteúdo</dt><dd>${escapeHtml(activity.contentUrl)}</dd><dt>Nota</dt><dd>${activity.graded ? escapeHtml(String(activity.maxScore)) + ' ponto(s)' : 'Não avaliativa'}</dd><dt>Abertura</dt><dd>Nova janela</dd><dt>Visibilidade</dt><dd>Oculta</dd><dt>ClassClavis</dt><dd>${activity.type === 'classnotlibro' ? 'Atividade autorizada' : 'Não aplicável'}</dd></dl><p class="cp-safe">Ao confirmar, o Moodle salvará a atividade. Ela ainda não ficará disponível aos estudantes.</p>`,
+      html: `<p>O ClassPuente preencheu o formulário. Confira abaixo antes de criar:</p><dl><dt>Nome</dt><dd>${escapeHtml(plan.target.title)}</dd><dt>Tipo</dt><dd>${escapeHtml(activity.type)}</dd><dt>Conteúdo</dt><dd>${escapeHtml(activity.contentUrl)}</dd><dt>Nota</dt><dd>${activity.graded ? escapeHtml(String(activity.maxScore)) + ' ponto(s)' : 'Não avaliativa'}</dd><dt>Fim do período</dt><dd>${activity.type === 'classnotlibro' ? escapeHtml(plan.resource.retention.periodEnd) : 'Não aplicável'}</dd><dt>Abertura</dt><dd>Nova janela</dd><dt>Visibilidade</dt><dd>Oculta</dd><dt>ClassClavis</dt><dd>${activity.type === 'classnotlibro' ? 'Atividade autorizada' : 'Não aplicável'}</dd></dl><p class="cp-safe">Ao confirmar, o Moodle salvará a atividade. Ela ainda não ficará disponível aos estudantes.</p>`,
       primary: 'Criar atividade oculta',
       onPrimary: () => {
         if (!submit) return notice('O formulário foi preenchido, mas o botão de salvar não foi reconhecido. Revise e salve manualmente.', true);
@@ -252,7 +253,7 @@
     document.getElementById('classpuente-extension-modal')?.remove();
     const host = document.createElement('div');
     host.id = 'classpuente-extension-modal';
-    host.innerHTML = `<style>#classpuente-extension-modal{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:rgba(10,24,38,.58);font:15px/1.45 system-ui,sans-serif;color:#17342c}#classpuente-extension-modal *{box-sizing:border-box}.cp-box{width:min(620px,calc(100vw - 30px));max-height:calc(100vh - 30px);overflow:auto;background:#fff;border-radius:18px;padding:26px;box-shadow:0 25px 80px rgba(0,0,0,.35)}.cp-box h2{margin:0 0 16px;font:700 27px/1.15 Georgia,serif}.cp-box dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px}.cp-box dt{font-weight:800}.cp-box dd{margin:0;overflow-wrap:anywhere}.cp-safe{padding:12px;background:#dff3ea;border-radius:10px}.cp-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.cp-actions button{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}.cp-cancel{background:#e7eeeb;color:#17342c}.cp-primary{background:#0e6b4f;color:#fff}.cp-credit{margin:16px -26px -26px;padding:10px 26px;background:#14213d;color:#cbd5e4;border-top:3px solid #d3b56e;font-size:10.5px;text-align:center}.cp-credit b{color:#fff}</style><div class="cp-box" role="dialog" aria-modal="true" aria-labelledby="cp-title"><h2 id="cp-title">${escapeHtml(title)}</h2>${html}<div class="cp-actions"><button class="cp-cancel" type="button">Cancelar</button><button class="cp-primary" type="button">${escapeHtml(primary)}</button></div><div class="cp-credit"><b>Extensão ClassPuente v0.5.5</b> · Prof. Rogério Bittencourt · INOVALAB — IFSC, Câmpus Florianópolis–Continente</div></div>`;
+    host.innerHTML = `<style>#classpuente-extension-modal{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:rgba(10,24,38,.58);font:15px/1.45 system-ui,sans-serif;color:#17342c}#classpuente-extension-modal *{box-sizing:border-box}.cp-box{width:min(620px,calc(100vw - 30px));max-height:calc(100vh - 30px);overflow:auto;background:#fff;border-radius:18px;padding:26px;box-shadow:0 25px 80px rgba(0,0,0,.35)}.cp-box h2{margin:0 0 16px;font:700 27px/1.15 Georgia,serif}.cp-box dl{display:grid;grid-template-columns:110px 1fr;gap:8px 14px}.cp-box dt{font-weight:800}.cp-box dd{margin:0;overflow-wrap:anywhere}.cp-safe{padding:12px;background:#dff3ea;border-radius:10px}.cp-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.cp-actions button{border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}.cp-cancel{background:#e7eeeb;color:#17342c}.cp-primary{background:#0e6b4f;color:#fff}.cp-credit{margin:16px -26px -26px;padding:10px 26px;background:#14213d;color:#cbd5e4;border-top:3px solid #d3b56e;font-size:10.5px;text-align:center}.cp-credit b{color:#fff}</style><div class="cp-box" role="dialog" aria-modal="true" aria-labelledby="cp-title"><h2 id="cp-title">${escapeHtml(title)}</h2>${html}<div class="cp-actions"><button class="cp-cancel" type="button">Cancelar</button><button class="cp-primary" type="button">${escapeHtml(primary)}</button></div><div class="cp-credit"><b>Extensão ClassPuente v0.6.0</b> · Prof. Rogério Bittencourt · INOVALAB — IFSC, Câmpus Florianópolis–Continente</div></div>`;
     document.documentElement.append(host);
     host.querySelector('.cp-cancel').onclick = () => host.remove();
     host.querySelector('.cp-primary').onclick = () => { host.remove(); onPrimary(); };

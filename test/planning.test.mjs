@@ -9,6 +9,7 @@ const request = {
   section: 'Semana 1',
   hiddenInitially: true,
   classnotlibro: { enabled: true, launchUrl: 'https://classnotlibro.example/launch' },
+  retention: { periodEnd: '2026-12-20' },
 };
 
 test('prefere interfaces estáveis', () => {
@@ -32,5 +33,10 @@ test('gera plano oculto e exige confirmação', () => {
 test('rejeita ClassNotlibro sem endereço de lançamento', () => {
   const plan = buildProvisioningPlan({ ...request, classnotlibro: { enabled: true } });
   assert.equal(plan.status, 'invalid');
+});
+
+test('exige data válida de encerramento para o ClassNotlibro', () => {
+  assert.equal(buildProvisioningPlan({ ...request, retention: { periodEnd: '' } }).status, 'invalid');
+  assert.equal(buildProvisioningPlan({ ...request, retention: { periodEnd: '2026-02-30' } }).status, 'invalid');
 });
 

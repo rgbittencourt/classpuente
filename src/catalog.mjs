@@ -37,6 +37,7 @@ export function manifestToProvisioningRequest(manifest, destination) {
       classnotlibro: manifest.classnotlibro?.enabled
         ? { enabled: true, launchUrl: manifest.classnotlibro.launchUrl }
         : { enabled: false },
+      retention: manifest.classnotlibro?.enabled ? { periodEnd: destination.periodEnd || '' } : null,
       source: {
         catalog: manifest.source?.catalog || 'ClassAcervo',
         lessonId: manifest.lesson.id,

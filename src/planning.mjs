@@ -16,6 +16,9 @@ export function validateRequest(request) {
   if (request?.classnotlibro?.enabled && !isHttpUrl(request?.classnotlibro?.launchUrl)) {
     errors.push('classnotlibro.launchUrl é obrigatório quando o ClassNotlibro está habilitado.');
   }
+  if (request?.classnotlibro?.enabled && !isIsoDate(request?.retention?.periodEnd)) {
+    errors.push('retention.periodEnd deve ser uma data válida no formato AAAA-MM-DD para o ClassNotlibro.');
+  }
   if (request?.activity && !isHttpUrl(request?.lti?.launchUrl)) errors.push('lti.launchUrl é obrigatório para atividades.');
   return { ok: errors.length === 0, errors };
 }
@@ -62,6 +65,7 @@ export function buildProvisioningPlan(request, capabilities = {}) {
         ? { enabled: true, launchUrl: request.classnotlibro.launchUrl }
         : { enabled: false },
       authorization: request.authorization || null,
+      retention: request.retention || null,
     },
     warnings,
     steps: stepsFor(method, request),
@@ -91,5 +95,11 @@ function isHttpUrl(value) {
   } catch {
     return false;
   }
+}
+
+function isIsoDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ''))) return false;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 

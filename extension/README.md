@@ -1,6 +1,6 @@
 # Extensão ClassPuente
 
-**Versão:** 0.5.5
+**Versão:** 0.6.0
 
 Extensão oficial do ClassPuente. O Moodle do IFSC já vem autorizado; outros institutos podem cadastrar e autorizar somente o endereço de sua própria instalação Moodle. A extensão usa a sessão que o professor já abriu e não lê nem armazena a senha.
 
@@ -17,6 +17,8 @@ A versão 0.5.3 atende instalações que bloqueiam a criação manual de LTI e n
 A versão 0.5.4 aceita também o campo oculto de abertura da ferramenta presente na edição de atividades pré-configuradas do Moodle 4.5.
 
 A versão 0.5.5 oferece migração assistida para atividades legadas: na edição de uma atividade LTI sem autorização, acrescenta somente `class_activity_id` e `classclavis_grant`, preserva os parâmetros anteriores e deixa o salvamento final sob controle do professor.
+
+A versão 0.6.0 também grava `period_end` nas novas atividades ClassNotlibro a partir da data escolhida pelo professor no ClassPuente. Nenhuma configuração do administrador Moodle é necessária.
 
 ## Chrome e Edge
 
