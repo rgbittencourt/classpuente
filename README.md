@@ -1,6 +1,6 @@
 # ClassPuente
 
-**Versão:** 0.11.1
+**Versão:** 0.11.2
 
 Integra o ecossistema Class ao Moodle sem exigir conhecimentos técnicos do professor.
 
@@ -15,6 +15,8 @@ Desde a Extensão 0.5.5, o professor também pode abrir a configuração de uma 
 Na versão 0.11.0, o professor informa no ClassPuente a data oficial de encerramento do período letivo. A Extensão 0.6.0 grava `period_end` nos parâmetros personalizados da nova atividade, permitindo ao ClassNotlibro calcular período letivo mais 365 dias sem ação do administrador Moodle.
 
 Na versão 0.11.1, com a Extensão 0.6.1, a migração legada também prepara `period_end`. Atividades já autorizadas podem receber somente a data; atividades ainda não autorizadas recebem autorização e data na mesma revisão. A extensão valida a data, preserva os demais parâmetros e não salva o formulário automaticamente.
+
+A versão 0.11.2 publica a Extensão 0.6.2, que corrige a leitura da data no momento da confirmação do diálogo.
 
 Para a validação ponta a ponta sem alterar cursos reais, `public/fixtures/oceanografia-classpuente-homologacao.json` reproduz o contrato atual do `classpuente.json` e referencia uma aula pública real exportada pelo ClassAtelier. O arquivo é exclusivo de homologação.
 

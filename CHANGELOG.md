@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.2 — 2026-12-03
+
+- Extensão ClassPuente `0.6.2`;
+- correção da ordem de confirmação do modal para ler a data antes de fechar o diálogo;
+- formulário Moodle continua sem alteração quando a data não é válida.
+
 ## 0.11.1 — 2026-12-03
 
 - Extensão ClassPuente `0.6.1` com preenchimento assistido de `period_end` em atividades legadas;

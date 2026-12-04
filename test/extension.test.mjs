@@ -41,6 +41,8 @@ test('extensão solicita concessão dentro do Moodle e não a recebe no plano', 
   assert.match(content, /period_end=\$\{periodEnd\}/);
   assert.match(content, /hasActivityId !== hasGrant/);
   assert.match(content, /filter\(line => !\/\^\\s\*period_end/);
+  assert.match(content, /await onPrimary\(\);/);
+  assert.match(content, /if \(host\.isConnected\) host\.remove\(\)/);
   assert.match(content, /retainedParameters/);
   assert.match(content, /Salvar e mostrar/);
   assert.doesNotMatch(content, /modedit\.php\?add=lti&type=/);
