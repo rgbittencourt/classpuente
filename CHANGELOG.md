@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.1 — 2026-12-05
+
+- padroniza a tela de acesso sem licença pelo modelo visual do ClassAuthor;
+- mostra somente a portaria durante validação ou negativa, sem cabeçalho e rodapé concorrentes;
+- acrescenta ícone, botão coral, aviso final e redação comum às ferramentas protegidas.
+
 ## 0.12.0 — 2026-12-04
 
 - protege a CAPA: o link direto não libera mais as funções de integração;

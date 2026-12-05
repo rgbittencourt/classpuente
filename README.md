@@ -4,7 +4,7 @@
 
 O card do ClassAtrium entrega ao ClassPuente uma concessão de abertura válida por cinco minutos. Se o fluxo precisar retornar ao Atrium, o Puente conserva apenas a intenção de retorno por no máximo dez minutos. Os dois prazos existem somente para concluir o redirecionamento: não são duração da licença do professor nem autorização permanente da atividade. Ao vencer, o usuário reabre o Puente pelo Atrium. A referência completa está em [Prazos, validades e janelas de segurança](https://github.com/rgbittencourt/classclavis/blob/main/docs/PRAZOS-E-VALIDADES.md).
 
-**Versão:** 0.12.0
+**Versão:** 0.12.1
 
 Integra o ecossistema Class ao Moodle sem exigir conhecimentos técnicos do professor.
 
@@ -22,7 +22,7 @@ Na versão 0.11.1, com a Extensão 0.6.1, a migração legada também prepara `p
 
 A versão 0.11.2 publica a Extensão 0.6.2, que corrige a leitura da data no momento da confirmação do diálogo.
 
-Desde a versão 0.12.0, a CAPA do ClassPuente somente libera as funções de integração depois de validar no ClassClavis uma concessão curta `activity.configure`. Abrir o endereço diretamente mostra apenas a portaria e encaminha ao ClassAtrium. Assinatura, prazo, público, capacidade e licença vigente são conferidos no servidor; a extensão continua exigindo a mesma concessão para operações sensíveis. Quando o acesso começou no ClassAcervo, os parâmetros não sigilosos da aula são preservados localmente por no máximo dez minutos e restaurados depois da autorização.
+Desde a versão 0.12.1, a CAPA do ClassPuente somente libera as funções de integração depois de validar no ClassClavis uma concessão curta `activity.configure`. Abrir o endereço diretamente mostra apenas a portaria e encaminha ao ClassAtrium. Assinatura, prazo, público, capacidade e licença vigente são conferidos no servidor; a extensão continua exigindo a mesma concessão para operações sensíveis. Quando o acesso começou no ClassAcervo, os parâmetros não sigilosos da aula são preservados localmente por no máximo dez minutos e restaurados depois da autorização.
 
 Para a validação ponta a ponta sem alterar cursos reais, `public/fixtures/oceanografia-classpuente-homologacao.json` reproduz o contrato atual do `classpuente.json` e referencia uma aula pública real exportada pelo ClassAtelier. O arquivo é exclusivo de homologação.
 

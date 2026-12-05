@@ -38,6 +38,7 @@ async function initializeAuthorizedAccess() {
     extensionAuthorization = bridgeAuthorizationToExtension(classClavisConnection);
     gate.hidden = true;
     workspace.hidden = false;
+    document.body.classList.remove('classclavis-pending', 'classclavis-denied');
     if (initialSource) loadManifest();
   } catch (error) {
     rememberPendingLaunch(location.search);
@@ -45,9 +46,11 @@ async function initializeAuthorizedAccess() {
     extensionAuthorization = Promise.resolve(false);
     workspace.hidden = true;
     gate.hidden = false;
+    document.body.classList.add('classclavis-denied');
+    $('access-gate-title').textContent = 'Abra o ClassPuente pelo ClassAtrium';
     $('accessGateMessage').textContent = error?.message === 'classclavis_authorization_missing'
-      ? 'Abra o ClassPuente pelo ClassAtrium. O link direto não libera as funções de integração.'
-      : 'A autorização está ausente, expirada ou foi revogada. Volte ao ClassAtrium para solicitar um novo acesso.';
+      ? 'O endereço direto não libera as funções de integração. Entre pelo ClassAtrium para confirmar sua licença.'
+      : 'Sua licença do ClassPuente está ausente, expirada ou foi revogada.';
   }
 }
 
